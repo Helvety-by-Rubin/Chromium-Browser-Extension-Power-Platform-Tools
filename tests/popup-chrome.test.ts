@@ -218,6 +218,9 @@ describe("popup shell, settings, header, and About section", () => {
     const app = readSource("src/popup/App.tsx");
     expect(app).toContain("POPUP_ROOT_CLASS");
     expect(app).toContain("TAB_TRIGGER_CLASS");
+    expect(app).toContain("flex flex-col items-center");
+    expect(app).toContain("data-[active]:border-primary/40");
+    expect(app).not.toContain("data-[active]:border-border");
     expect(app).toContain("data-[active]:after:opacity-100");
     expect(app).toContain("POPUP_NOTIFICATION_SLOT_CLASS");
     expect(app).toContain("./popup-layout");
