@@ -29,6 +29,10 @@ const forbidden = [
     label: "retired copy module power-automate-editor-enforcer-copy",
     re: /power-automate-editor-enforcer-copy/i,
   },
+  {
+    label: "retired repo slug power-platform-configurator-browser-extension-chromium",
+    re: /power-platform-configurator-browser-extension-chromium/i,
+  },
 ];
 
 const scanExtensions = new Set([

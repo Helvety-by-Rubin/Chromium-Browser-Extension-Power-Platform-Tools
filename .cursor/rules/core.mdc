@@ -9,7 +9,7 @@ alwaysApply: true
 This repository contains **no Helvety agent rules**. All agent, Cursor, Claude, Copilot,
 Gemini, Windsurf, and Cline guidance lives in the private `Helvety-by-Rubin/Core` repository.
 
-**Repo key:** `power-platform-configurator-browser-extension-chromium`
+**Repo key:** `chromium-browser-extension-power-platform-tools`
 
 ## Resolve Core (first match wins)
 
@@ -36,7 +36,7 @@ Run from the repository root:
 
 1. `AGENTS.md`
 2. `manifest.json`
-3. `repos/power-platform-configurator-browser-extension-chromium.md` (if it exists)
+3. `repos/chromium-browser-extension-power-platform-tools.md` (if it exists)
 4. Every document `AGENTS.md` marks as required.
 
 ## Boundaries

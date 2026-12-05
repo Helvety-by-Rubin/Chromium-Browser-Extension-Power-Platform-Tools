@@ -10,6 +10,6 @@ export const EXTENSION_DISPLAY_NAME = "Power Platform Configurator" as const;
 /** Developer link label in the About tab **Developer** section (paired with `HelvetyMark`). */
 export const DEVELOPER_NAME = "Helvety";
 
-/** Public Git repository for this extension (issues, PRs). Slug: `power-platform-configurator-browser-extension-chromium`. */
+/** Public Git repository for this extension (issues, PRs). Slug: `Chromium-Browser-Extension-Power-Platform-Tools`. */
 export const SOURCE_REPO_URL =
-  "https://github.com/CasparRubin/power-platform-configurator-browser-extension-chromium";
+  "https://github.com/Helvety-by-Rubin/Chromium-Browser-Extension-Power-Platform-Tools";

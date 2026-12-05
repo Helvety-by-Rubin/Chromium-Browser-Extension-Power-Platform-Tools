@@ -2,7 +2,7 @@
  * Expected `description` in `public/manifest.json` (Chrome installed-extensions blurb).
  * Keep identical to `POWER_PLATFORM_CONFIGURATOR_PUBLIC_SUMMARY` in the Helvety monorepo
  * (`packages/shared/src/power-platform-configurator-copy.ts`), synced with this repo’s
- * `public/manifest.json` in `CasparRubin/power-platform-configurator-browser-extension-chromium`.
+ * `public/manifest.json` in `Helvety-by-Rubin/Chromium-Browser-Extension-Power-Platform-Tools`.
  *
  * Chrome caps manifest `description` at **132** characters. Store listing cards use the
  * longer {@link POWER_PLATFORM_CONFIGURATOR_STORE_SHORT_DESCRIPTION} in the Helvety monorepo.
