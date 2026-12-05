@@ -58,7 +58,7 @@
     "@helvety/shared": "file:.helvety/packages/shared",
     "@helvety/ui": "file:.helvety/packages/ui",
     "class-variance-authority": "^0.7.1",
-    "lucide-react": "^1.86.0",
+    "lucide-react": "^1.88.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
