@@ -42,7 +42,7 @@ type SurveyEnabledSync = "true" | "false";
 type PopupTab = "power-automate" | "power-apps" | "about";
 
 const TAB_TRIGGER_CLASS =
-  "relative flex flex-col gap-1 rounded-none border border-transparent px-2 py-2 text-xs shadow-none transition-colors after:inset-x-3 after:bottom-0 after:h-0.5 after:bg-primary data-[active]:border-border data-[active]:bg-background data-[active]:font-semibold data-[active]:text-foreground data-[active]:after:opacity-100 dark:data-[active]:border-border dark:data-[active]:bg-background";
+  "relative flex flex-col items-center gap-1 rounded-none border border-transparent px-2 py-2 text-xs shadow-none transition-colors after:inset-x-3 after:bottom-0 after:h-0.5 after:bg-primary data-[active]:border-primary/40 data-[active]:bg-background data-[active]:font-semibold data-[active]:text-foreground data-[active]:after:opacity-100 dark:data-[active]:bg-background";
 
 export default function App() {
   const [value, setValue] = useState<EnforcementPreference>(DEFAULT_ENFORCEMENT_PREFERENCE);
