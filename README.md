@@ -19,7 +19,7 @@ On **model-driven Power Apps** hosts (Dataverse organization suffixes in [Micros
   - Terms of Service: [https://helvety.com/terms](https://helvety.com/terms)
   - Impressum / Legal Notice: [https://helvety.com/impressum](https://helvety.com/impressum)
 - Chrome Web Store note: set the privacy policy URL in the store listing to `https://helvety.com/privacy`. Current Chromium-based Edge can install the same listing when third-party extension stores are allowed by the user or administrator.
-- **Helvety monorepo:** keep `public/manifest.json` `description` identical to `POWER_PLATFORM_CONFIGURATOR_PUBLIC_SUMMARY` in [`helvety/packages/shared/src/power-platform-configurator-copy.ts`](https://github.com/CasparRubin/helvety/blob/main/packages/shared/src/power-platform-configurator-copy.ts). The Store card, SEO, legal pages, and `llms.txt` use `POWER_PLATFORM_CONFIGURATOR_STORE_SHORT_DESCRIPTION` from that module. [`tests/expected-manifest-description.ts`](./tests/expected-manifest-description.ts) mirrors the summary for local extension checks. Source repo: [`CasparRubin/power-platform-configurator-browser-extension-chromium`](https://github.com/CasparRubin/power-platform-configurator-browser-extension-chromium) (npm package name remains `power-platform-configurator`).
+- **Helvety monorepo:** keep `public/manifest.json` `description` identical to `POWER_PLATFORM_CONFIGURATOR_PUBLIC_SUMMARY` in [`helvety/packages/shared/src/power-platform-configurator-copy.ts`](https://github.com/CasparRubin/helvety/blob/main/packages/shared/src/power-platform-configurator-copy.ts). The Store card, SEO, legal pages, and `llms.txt` use `POWER_PLATFORM_CONFIGURATOR_STORE_SHORT_DESCRIPTION` from that module. [`tests/expected-manifest-description.ts`](./tests/expected-manifest-description.ts) mirrors the summary for local extension checks. Source repo: [`Helvety-by-Rubin/Chromium-Browser-Extension-Power-Platform-Tools`](https://github.com/Helvety-by-Rubin/Chromium-Browser-Extension-Power-Platform-Tools) (npm package name remains `power-platform-configurator`).
 
 ## What it does
 
@@ -242,7 +242,7 @@ See [**docs/chrome-web-store.md**](docs/chrome-web-store.md) for dashboard field
    git push origin vX.Y.Z
    ```
 
-4. Create the [GitHub Release](https://github.com/CasparRubin/power-platform-configurator-browser-extension-chromium/releases) manually for the tag and upload the generated zip. Chrome Web Store upload is still manual.
+4. Create the [GitHub Release](https://github.com/Helvety-by-Rubin/Chromium-Browser-Extension-Power-Platform-Tools/releases) manually for the tag and upload the generated zip. Chrome Web Store upload is still manual.
 
 ## Validation checklist
 
