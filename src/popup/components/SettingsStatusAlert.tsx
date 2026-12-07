@@ -1,4 +1,4 @@
-import { cn } from "@helvety/shared/utils";
+import { cn } from "../chrome/utils";
 import { CheckCircle2, CircleAlert, Info, Loader2 } from "lucide-react";
 import {
   inferSettingsStatusVariant,

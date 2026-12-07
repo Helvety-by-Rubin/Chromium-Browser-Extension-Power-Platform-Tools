@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { cn } from "@helvety/shared/utils";
+import { cn } from "../chrome/utils";
 import { Info } from "lucide-react";
 import { SETTINGS_SECTION_DESCRIPTION_CLASS } from "../popup-layout";
 import { Alert, AlertDescription } from "./ui/alert";

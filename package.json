@@ -9,7 +9,6 @@
     "url": "https://github.com/Helvety-by-Rubin/Chromium-Browser-Extension-Power-Platform-Tools.git"
   },
   "scripts": {
-    "preinstall": "node scripts/ensure-helvety.mjs",
     "prebuild": "node scripts/prebuild-copy-public.mjs",
     "build:sw": "esbuild src/background.ts --bundle --outfile=dist/background.js --format=esm --platform=browser --target=es2022",
     "build:content": "esbuild src/content.ts --bundle --outfile=dist/content.js --format=iife --platform=browser --target=es2022",
@@ -54,13 +53,13 @@
     "vitest": "^4.1.12"
   },
   "dependencies": {
-    "@helvety/extension-chrome": "file:.helvety/packages/extension-chrome",
-    "@helvety/shared": "file:.helvety/packages/shared",
-    "@helvety/ui": "file:.helvety/packages/ui",
+    "@base-ui/react": "^1.9.0",
     "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
     "lucide-react": "^1.88.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3"
   },
   "overrides": {
     "cross-spawn": "7.1.2",
@@ -81,10 +80,6 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "react": "$react",
-    "react-dom": "$react-dom",
-    "@helvety/shared": "file:.helvety/packages/shared",
-    "@helvety/ui": "file:.helvety/packages/ui",
-    "@helvety/extension-chrome": "file:.helvety/packages/extension-chrome",
-    "@helvety/config": "file:.helvety/packages/config"
+    "react-dom": "$react-dom"
   }
 }

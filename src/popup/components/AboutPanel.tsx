@@ -1,5 +1,5 @@
 import { GitBranch, Package, Palette, Workflow } from "lucide-react";
-import type { ThemePreference } from "@helvety/extension-chrome/theme-preference";
+import type { ThemePreference } from "../chrome/theme-preference";
 import { RadioGroup } from "../radio-group";
 import {
   DEVELOPER_NAME,
@@ -12,7 +12,7 @@ import {
   SETTINGS_RADIO_GROUP_CLASS,
   SETTINGS_SECTION_CLASS,
 } from "../popup-layout";
-import { HelvetyMark } from "@helvety/extension-chrome/helvety-mark";
+import { HelvetyMark } from "../chrome/helvety-mark";
 import { SettingsBusyHint } from "./SettingsBusyHint";
 import { SettingsChoiceRow } from "./SettingsChoiceRow";
 import { SettingsDeveloperLink } from "./SettingsDeveloperLink";

@@ -25,7 +25,7 @@ describe("popup shell, settings, header, and About section", () => {
     const header = readSource("src/popup/components/PopupHeader.tsx");
     expect(header).toContain("ppconfigurator_48.png");
     expect(header).toContain("EXTENSION_DISPLAY_NAME");
-    expect(header).toContain("@helvety/extension-chrome/popup-header");
+    expect(header).toContain("../chrome/popup-header");
     expect(header).not.toContain("HelvetyMark");
     expect(header).not.toContain("DEVELOPER_NAME");
   });
@@ -45,7 +45,7 @@ describe("popup shell, settings, header, and About section", () => {
 
   it("App reads extension version via lazy useState (not setState-in-effect)", () => {
     const app = readSource("src/popup/App.tsx");
-    expect(app).toContain('from "@helvety/extension-chrome/extension-version"');
+    expect(app).toContain('from "./chrome/extension-version"');
     expect(app).toMatch(/useState\(\(\)\s*=>\s*readExtensionVersion\(\)\)/);
     expect(app).not.toContain("setExtensionVersion");
     expect(app).not.toMatch(/useEffect\(\(\)\s*=>\s*\{\s*setExtensionVersion/);
@@ -250,13 +250,12 @@ describe("popup shell, settings, header, and About section", () => {
 
   it("popup entry imports shared theme-boot and App uses usePopupTheme", () => {
     const main = readSource("src/popup/main.tsx");
-    expect(main).toContain("@helvety/extension-chrome/theme-boot");
-    expect(main).not.toContain("./theme-boot");
+    expect(main).toContain("./chrome/theme-boot");
 
     const app = readSource("src/popup/App.tsx");
     expect(app).toContain("usePopupTheme");
     expect(app).toContain("STORAGE_KEY_POPUP_THEME");
-    expect(app).toContain("@helvety/extension-chrome/use-popup-theme");
+    expect(app).toContain("./chrome/use-popup-theme");
   });
 
   it("ships product tab SVGs under public/icons/", () => {

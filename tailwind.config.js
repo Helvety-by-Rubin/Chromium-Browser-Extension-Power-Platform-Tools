@@ -10,11 +10,7 @@ const alpha = (name) => `color-mix(in oklab, var(${name}) calc(<alpha-value> * 1
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: ["class"],
-  content: [
-    "./src/popup/**/*.{html,ts,tsx}",
-    "./node_modules/@helvety/ui/src/**/*.{ts,tsx}",
-    "./.helvety/packages/ui/src/**/*.{ts,tsx}",
-  ],
+  content: ["./src/popup/**/*.{html,ts,tsx}"],
   theme: {
     extend: {
       colors: {

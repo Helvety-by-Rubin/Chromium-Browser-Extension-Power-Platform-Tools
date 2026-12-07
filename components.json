@@ -13,7 +13,7 @@
   "iconLibrary": "lucide-react",
   "aliases": {
     "components": "src/popup/components",
-    "utils": "@helvety/shared/utils",
-    "ui": "@helvety/ui"
+    "utils": "src/popup/chrome/utils",
+    "ui": "src/popup/components/ui"
   }
 }

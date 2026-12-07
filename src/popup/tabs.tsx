@@ -1,5 +1,5 @@
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
-import { cn } from "@helvety/shared/utils";
+import { cn } from "./chrome/utils";
 
 /**
  * Local Base UI tabs. `@helvety/ui` no longer exports `./tabs`, and its last
