@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BadgeInfo } from "lucide-react";
-import { readExtensionVersion } from "@helvety/extension-chrome/extension-version";
+import { readExtensionVersion } from "./chrome/extension-version";
 import {
   POPUP_NOTIFICATION_SLOT_CLASS,
   POPUP_ROOT_CLASS,
   TAB_CONTENT_CLASS,
   TAB_PANEL_HOST_CLASS,
 } from "./popup-layout";
-import { usePopupTheme } from "@helvety/extension-chrome/use-popup-theme";
+import { usePopupTheme } from "./chrome/use-popup-theme";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs";
 import {
   DEFAULT_ENFORCEMENT_PREFERENCE,
@@ -35,7 +35,7 @@ import type { SettingsStatusVariant } from "./infer-settings-status-variant";
 import { persistPolicyPreferenceAndOptionalReload } from "./persist-policy-preference";
 import { shouldShowPopupTabNotification } from "./popup-notification-visibility";
 import { createAsyncQueue } from "./sync-write-queue";
-import type { ThemePreference } from "@helvety/extension-chrome/theme-preference";
+import type { ThemePreference } from "./chrome/theme-preference";
 
 type SurveyEnabledSync = "true" | "false";
 

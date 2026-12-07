@@ -1,10 +1,10 @@
-import { cn } from "@helvety/shared/utils";
+import { cn } from "./chrome/utils";
 
 /**
  * Central Tailwind class strings for the popup shell and settings UI.
  * Import these constants (and `settingsChoiceRowClass`) from panels and `App.tsx` so padding,
  * section gaps, notification region layout, and choice-card radio rows stay consistent.
- * Do not use `@helvety/extension-chrome/popup-shell` `popupChoiceRowClass` in this extension.
+ * Do not use `./chrome/popup-shell` `popupChoiceRowClass` in this extension.
  */
 
 /** Fills the fixed 800 × 600 action-popup viewport defined by `index.html`. */

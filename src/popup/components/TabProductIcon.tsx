@@ -1,4 +1,4 @@
-import { cn } from "@helvety/shared/utils";
+import { cn } from "../chrome/utils";
 import powerAppsIconUrl from "../../../public/icons/Power_Apps_Scalable.svg?url";
 import powerAutomateIconUrl from "../../../public/icons/Power_Automate_Scalable.svg?url";
 

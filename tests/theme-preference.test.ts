@@ -5,7 +5,7 @@ import {
   parseThemePreference,
   prefersDarkFromSystem,
   resolveIsDark,
-} from "@helvety/extension-chrome/theme-preference";
+} from "../src/popup/chrome/theme-preference";
 
 function stubWindowWithMatchMedia(matches: boolean) {
   vi.stubGlobal("window", {

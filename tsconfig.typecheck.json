@@ -1,11 +1,4 @@
 {
   "extends": "./tsconfig.json",
-  "compilerOptions": {
-    "paths": {
-      "@helvety/ui/*": ["./types/helvety-packages.d.ts"],
-      "@helvety/extension-chrome/*": ["./types/helvety-packages.d.ts"],
-      "@helvety/shared/*": ["./types/helvety-packages.d.ts"]
-    }
-  },
-  "include": ["src", "tests", "types", "vitest.config.ts"]
+  "include": ["src", "tests", "vitest.config.ts"]
 }

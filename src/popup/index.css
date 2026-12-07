@@ -1,5 +1,5 @@
-@import "@helvety/extension-chrome/extension-tokens.css";
-@import "@helvety/extension-chrome/popup.css";
+@import "./chrome/extension-tokens.css";
+@import "./chrome/popup.css";
 
 @tailwind base;
 @tailwind components;

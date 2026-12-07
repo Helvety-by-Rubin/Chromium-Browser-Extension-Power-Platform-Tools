@@ -1,4 +1,4 @@
-import { Label } from "@helvety/ui/label";
+import { Label } from "../chrome/label";
 import { RadioGroupItem } from "../radio-group";
 import type { ReactNode } from "react";
 import {

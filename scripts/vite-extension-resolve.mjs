@@ -8,7 +8,6 @@ export function extensionResolve(repoRoot) {
   return {
     dedupe: ["react", "react-dom", "react/jsx-runtime", "react/jsx-dev-runtime"],
     alias: {
-      "@helvety/shared": resolve(repoRoot, "node_modules/@helvety/shared/src"),
       react,
       "react-dom": reactDom,
       "react/jsx-runtime": resolve(react, "jsx-runtime.js"),

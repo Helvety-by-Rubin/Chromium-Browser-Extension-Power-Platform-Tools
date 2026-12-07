@@ -1,6 +1,6 @@
 import { Radio as RadioPrimitive } from "@base-ui/react/radio";
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group";
-import { cn } from "@helvety/shared/utils";
+import { cn } from "./chrome/utils";
 
 /**
  * Local Base UI radios. `@helvety/ui` no longer exports `./radio-group`, and its

@@ -32,6 +32,6 @@ describe("popup color tokens (OKLCH-safe Tailwind mapping)", () => {
 
   it("imports the shared OKLCH extension design tokens into the popup CSS entry", () => {
     const css = readSource("src/popup/index.css");
-    expect(css).toContain("@helvety/extension-chrome/extension-tokens.css");
+    expect(css).toContain("./chrome/extension-tokens.css");
   });
 });
