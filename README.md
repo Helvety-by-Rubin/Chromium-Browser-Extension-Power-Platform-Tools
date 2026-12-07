@@ -1,6 +1,6 @@
 # Power Platform Configurator
 
-**Public summary** (matches manifest `description`, max 132 characters): Choose classic or new designer for Power Automate flow/run URLs. Control survey flags. Reveal or enable Power Apps form elements. Survey **Hide** / **Show**, `v3` flags, and full behavior are documented below and on the Helvety Store listing (`POWER_PLATFORM_CONFIGURATOR_STORE_SHORT_DESCRIPTION`).
+**Public summary** (matches manifest `description`, max 132 characters): Choose classic or new designer for Power Automate flow/run URLs. Control survey flags. Reveal or enable Power Apps form elements. Install from the [Chrome Web Store](https://chromewebstore.google.com/detail/power-platform-configurat/mdneakhceachnimmejciaehnfjfabang) or view the [Helvety Store page](https://helvety.com/store/products/helvety-power-platform-configurator). Survey **Hide** / **Show**, `v3` flags, and full behavior are documented below.
 
 That one-line blurb covers both popup product areas. The popup **Power Automate** tab still supports survey **Show**, which normalizes an existing `v3survey` key on the URL to `true` without adding the parameter when it is absent—see **What it does** and **Known limitations** for the full rules.
 
@@ -19,7 +19,7 @@ On **model-driven Power Apps** hosts (Dataverse organization suffixes in [Micros
   - Terms of Service: [https://helvety.com/terms](https://helvety.com/terms)
   - Impressum / Legal Notice: [https://helvety.com/impressum](https://helvety.com/impressum)
 - Chrome Web Store note: set the privacy policy URL in the store listing to `https://helvety.com/privacy`. Current Chromium-based Edge can install the same listing when third-party extension stores are allowed by the user or administrator.
-- **Helvety monorepo:** keep `public/manifest.json` `description` identical to `POWER_PLATFORM_CONFIGURATOR_PUBLIC_SUMMARY` in [`helvety/packages/shared/src/power-platform-configurator-copy.ts`](https://github.com/CasparRubin/helvety/blob/main/packages/shared/src/power-platform-configurator-copy.ts). The Store card, SEO, legal pages, and `llms.txt` use `POWER_PLATFORM_CONFIGURATOR_STORE_SHORT_DESCRIPTION` from that module. [`tests/expected-manifest-description.ts`](./tests/expected-manifest-description.ts) mirrors the summary for local extension checks. Source repo: [`Helvety-by-Rubin/Chromium-Browser-Extension-Power-Platform-Tools`](https://github.com/Helvety-by-Rubin/Chromium-Browser-Extension-Power-Platform-Tools) (npm package name remains `power-platform-configurator`).
+- **Helvety website:** keep `public/manifest.json` `description` identical to `POWER_PLATFORM_CONFIGURATOR.publicSummary` in [`helvety/lib/config.ts`](https://github.com/CasparRubin/helvety/blob/main/lib/config.ts). The Store card, SEO metadata, legal pages, and `llms.txt` consume `POWER_PLATFORM_CONFIGURATOR` from that module. [`tests/expected-manifest-description.ts`](./tests/expected-manifest-description.ts) mirrors the summary for local extension checks. Source repo: [`Helvety-by-Rubin/Chromium-Browser-Extension-Power-Platform-Tools`](https://github.com/Helvety-by-Rubin/Chromium-Browser-Extension-Power-Platform-Tools) (npm package name remains `power-platform-configurator`).
 
 ## What it does
 
@@ -38,14 +38,9 @@ On **model-driven Power Apps** hosts (Dataverse organization suffixes in [Micros
   - **Layer 2:** Background `webNavigation` (`onCommitted`, `onHistoryStateUpdated`) runs the full stored URL policy (including **`v3survey`** per **Hide** / **Show**) via `tabs.update` when enforcement is active (same canonicalization as the content script; no-op when paused).
   - **Layer 3:** Content script at `document_start` for startup and `popstate` canonicalization, with short-lived polling + `MutationObserver` fallbacks when enforcement is active (polling/observer are not started while paused). Reliable page-world History API SPA transitions are handled by Layer 2 `webNavigation.onHistoryStateUpdated`; isolated-world History wrappers do not intercept page-world `pushState` / `replaceState`. `MutationObserver` callbacks are coalesced to at most one canonicalization per animation frame to reduce main-thread churn.
 
-## Helvety workspace packages (`npm install`)
+## Popup UI architecture
 
-The popup imports **`@helvety/extension-chrome`**, **`@helvety/ui`**, and **`@helvety/shared`** from a vendored copy under **`.helvety/`** (gitignored). `preinstall` runs `scripts/ensure-helvety.mjs`:
-
-- If **`../helvety`** exists: **copies** `packages/{shared,ui,brand,extension-chrome,config}` into `.helvety/packages/` (never symlinks into the monorepo, so `patch-helvety-workspace-deps.mjs` cannot mutate sibling repos). The copy **skips** `node_modules`, `.turbo`, `coverage`, `dist`, and `.next` so Bun workspace symlinks / build caches are not vendored.
-- Otherwise: reuses or shallow-clones `.helvety/` from GitHub, then patches `workspace:*` → `file:../` inside **`.helvety/packages` only**.
-
-Popup primitives (tabs, `RadioGroup` / `RadioGroupItem`, labels) come from **`@helvety/ui`**, not app-local `src/components/ui`. Local shadcn-style **`Alert`** lives in **`src/popup/components/ui/alert.tsx`** for **`SettingsStatusAlert`** and **`SettingsInfoAlert`**. Shared padding, section rhythm, choice-card rows, the zero-height notification anchor and top-right region, tab shells (**`SettingsTabPanel`**), and **`SettingsBusyHint`** live in **`src/popup/popup-layout.ts`** and **`SettingsChoiceRow`** / **`SettingsSectionHeader`** (this repo—not `@helvety/extension-chrome/popup-shell`). User-facing save strings are centralized in **`persist-status-messages.ts`**; Power Apps apply outcomes are formatted in **`format-powerapps-preferences.ts`**. `components.json` maps shadcn CLI aliases to local popup components and Helvety `ui` / `utils`.
+This repository is self-contained with local popup chrome helpers under `src/popup/chrome/` and UI primitives under `src/popup/components/ui/`. Shared padding, section rhythm, choice-card rows, the zero-height notification anchor and top-right region, tab shells (**`SettingsTabPanel`**), and **`SettingsBusyHint`** live in **`src/popup/popup-layout.ts`** and **`SettingsChoiceRow`** / **`SettingsSectionHeader`**. User-facing save strings are centralized in **`persist-status-messages.ts`**; Power Apps apply outcomes are formatted in **`format-powerapps-preferences.ts`**. `components.json` maps shadcn CLI aliases to local popup components and utilities.
 
 ## Build and load (development)
 
