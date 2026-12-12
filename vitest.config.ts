@@ -41,6 +41,7 @@ export default defineConfig({
         "src/popup/policy-popup-log.ts",
         "src/powerapps/apply-form-actions.ts",
         "src/popup/components/**",
+        "src/popup/chrome/**",
       ],
       thresholds: {
         lines: 98,
