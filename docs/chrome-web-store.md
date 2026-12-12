@@ -15,9 +15,9 @@ Use this when uploading **Power Platform Configurator** from a tagged release (`
 | ------------------------ | --------------------------------------------------------------------------- |
 | **Name**                 | Power Platform Configurator (must match manifest `name`)                    |
 | **Short description**    | Manifest `description` (max **132** characters; see `public/manifest.json`) |
-| **Detailed description** | Use Helvety Solutions long copy or adapt from README **What it does**           |
+| **Detailed description** | Use Helvety Solutions long copy or adapt from README **What it does**       |
 | **Privacy policy**       | https://helvety.com/privacy                                                 |
-| **Homepage**             | https://helvety.com/solutions/helvety-power-platform-configurator      |
+| **Homepage**             | https://helvety.com/solutions/helvety-power-platform-configurator           |
 | **Category**             | Developer Tools (current listing; verify before each submission)            |
 
 The privacy disclosure should state that the extension reads supported Power Automate flow/run URLs and accesses model-driven form UI objects locally to apply user-selected settings. Four enforcement preferences use `chrome.storage.sync`; popup appearance uses `chrome.storage.local`. The extension does not transmit tab URLs, form content, or preferences to Helvety servers. Browser sync and store/runtime providers may process data under their own policies. Recheck the developer dashboard's data-use answers whenever behavior or permissions change.
