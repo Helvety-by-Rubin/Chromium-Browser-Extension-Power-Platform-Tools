@@ -308,12 +308,12 @@ export default function App() {
         }}
         className="flex h-0 min-h-0 flex-1 flex-col gap-0 overflow-hidden"
       >
-        <div className="flex-shrink-0">
+        <div className="shrink-0">
           <PopupHeader version={extensionVersion} />
         </div>
         <TabsList
           aria-label="Power Platform settings"
-          className="grid h-auto w-full flex-shrink-0 grid-cols-3 gap-0.5 rounded-none border border-border/60 bg-muted/70 p-1 text-xs"
+          className="grid h-auto w-full shrink-0 grid-cols-3 gap-0.5 rounded-none border border-border/60 bg-muted/70 p-1 text-xs"
         >
           <TabsTrigger value="power-automate" className={TAB_TRIGGER_CLASS}>
             <TabProductIcon product="power-automate" />

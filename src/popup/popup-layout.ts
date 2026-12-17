@@ -12,7 +12,7 @@ export const POPUP_ROOT_CLASS =
   "flex h-full min-h-0 w-full flex-col overflow-hidden px-3 py-3 text-sm leading-snug";
 
 /** Zero-height anchor keeps transient save/apply feedback from moving panel content. */
-export const POPUP_NOTIFICATION_SLOT_CLASS = "relative z-20 h-0 w-full flex-shrink-0";
+export const POPUP_NOTIFICATION_SLOT_CLASS = "relative z-20 h-0 w-full shrink-0";
 
 export const POPUP_NOTIFICATION_REGION_CLASS = "absolute right-0 top-2 w-full max-w-md";
 
@@ -23,7 +23,7 @@ export const TAB_PANEL_HOST_CLASS = "relative mt-1.5 min-h-0 flex-1 basis-0 over
 
 /** One full-size layer per tab inside {@link TAB_PANEL_HOST_CLASS}. */
 export const TAB_CONTENT_CLASS =
-  "absolute inset-0 flex min-h-0 flex-col overflow-hidden outline-none data-[state=inactive]:hidden";
+  "absolute inset-0 flex min-h-0 flex-col overflow-hidden outline-hidden data-[state=inactive]:hidden";
 
 /** Scrollable region inside an active tab (light top padding below tab bar). */
 export const TAB_PANEL_CLASS =
@@ -62,11 +62,11 @@ export const SETTINGS_MUTED_LIST_CLASS =
 
 /** Inline text link row (e.g. GitHub source). */
 export const SETTINGS_TEXT_LINK_CLASS =
-  "inline-flex w-fit items-center gap-1.5 text-xs font-medium text-primary underline underline-offset-2 outline-none transition-colors hover:text-primary/80 focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none";
+  "inline-flex w-fit items-center gap-1.5 text-xs font-medium text-primary underline underline-offset-2 outline-hidden transition-colors hover:text-primary/80 focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none";
 
 /** Developer card row (no outer border; hover matches choice rows). */
 export const SETTINGS_DEVELOPER_LINK_CLASS =
-  "flex items-center gap-2.5 rounded-none p-2.5 outline-none transition-colors hover:bg-muted/60 active:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none";
+  "flex items-center gap-2.5 rounded-none p-2.5 outline-hidden transition-colors hover:bg-muted/60 active:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none";
 
 /** Radio / choice row (consistent padding; replaces package `popupChoiceRowClass` in this popup). */
 export function settingsChoiceRowClass(selected: boolean): string {

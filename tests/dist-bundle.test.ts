@@ -153,7 +153,7 @@ describe("dist/ bundle (post-build)", () => {
     expect(css).toContain(".data-\\[checked\\]\\:bg-primary[data-checked]");
     expect(css).toContain(".data-\\[checked\\]\\:border-primary[data-checked]");
 
-    expect(css).toContain("@media(prefers-reduced-motion:reduce)");
+    expect(css).toMatch(/@media\s*\(prefers-reduced-motion:\s*reduce\)/);
     expect(css).toContain("transition-duration:.01ms!important");
   });
 });

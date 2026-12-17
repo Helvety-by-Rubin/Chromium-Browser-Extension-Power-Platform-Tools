@@ -3,6 +3,7 @@ import eslintConfigPrettier from "eslint-config-prettier";
 import react from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
 import globals from "globals";
+import { version as reactVersion } from "react";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
@@ -35,7 +36,8 @@ export default tseslint.config(
     },
     settings: {
       react: {
-        version: "detect",
+        // "detect" calls context.getFilename(), which ESLint 10 removed.
+        version: reactVersion,
       },
     },
   },

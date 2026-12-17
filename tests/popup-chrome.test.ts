@@ -190,7 +190,7 @@ describe("popup shell, settings, header, and About section", () => {
     expect(app).toContain("TAB_PANEL_HOST_CLASS");
     expect(app).toContain("TAB_CONTENT_CLASS");
     expect(app).toContain("flex h-0 min-h-0 flex-1");
-    expect(app).toContain("flex-shrink-0");
+    expect(app).toContain("shrink-0");
     expect(app.match(/<TabsContent\b/g)?.length).toBe(3);
     expect(app).not.toMatch(/<TabsContent[^>]*\n[^<]*className="mt-2 flex min-h-0 flex-1/);
   });
@@ -211,9 +211,8 @@ describe("popup shell, settings, header, and About section", () => {
 
     // Body sizing lives only in index.html — Tailwind must scan HTML or those utilities
     // are dropped and the popup collapses to Chrome's minimum size.
-    const tailwindConfig = readSource("tailwind.config.js");
-    expect(tailwindConfig).toMatch(/["'].*src\/popup\/\*\*\/\*\.\{html,/);
-    expect(tailwindConfig).toMatch(/\.\{html,ts,tsx\}["']/);
+    const popupCss = readSource("src/popup/index.css");
+    expect(popupCss).toContain('@source "./**/*.{html,ts,tsx}";');
 
     const app = readSource("src/popup/App.tsx");
     expect(app).toContain("POPUP_ROOT_CLASS");

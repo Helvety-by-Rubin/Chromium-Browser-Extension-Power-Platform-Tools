@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renameSync, existsSync } from "node:fs";
@@ -15,6 +16,7 @@ export default defineConfig({
   resolve: extensionResolve(repoRoot),
   plugins: [
     react(),
+    tailwindcss(),
     extensionHtmlPlugin(),
     {
       name: "rename-popup-html",
@@ -32,7 +34,7 @@ export default defineConfig({
     outDir: resolve(repoRoot, "dist"),
     emptyOutDir: false,
     assetsDir: "popup-assets",
-    rollupOptions: {
+    rolldownOptions: {
       input: resolve(popupRoot, "index.html"),
     },
   },

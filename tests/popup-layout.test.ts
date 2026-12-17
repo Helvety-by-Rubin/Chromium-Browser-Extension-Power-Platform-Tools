@@ -56,7 +56,7 @@ describe("popup notification layout tokens", () => {
     expect(POPUP_NOTIFICATION_REGION_CLASS).toContain("absolute");
     expect(POPUP_NOTIFICATION_REGION_CLASS).toContain("max-w-md");
     expect(POPUP_NOTIFICATION_SLOT_CLASS).toContain("h-0");
-    expect(POPUP_NOTIFICATION_SLOT_CLASS).toContain("flex-shrink-0");
+    expect(POPUP_NOTIFICATION_SLOT_CLASS).toContain("shrink-0");
     expect(POPUP_NOTIFICATION_SLOT_CLASS).toContain("relative");
     expect(POPUP_NOTIFICATION_ALERT_CLASS).toContain("text-xs");
     expect(POPUP_NOTIFICATION_ALERT_CLASS).toContain("leading-snug");

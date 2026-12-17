@@ -16,18 +16,17 @@ function readSource(relativePath: string): string {
  * The shared `@helvety/extension-chrome/extension-tokens.css` design tokens are full OKLCH colors.
  * Wrapping them in an `hsl()` color function (the pre-v3.7 pattern) emits invalid `hsl(oklch(...))`,
  * which browsers drop -> missing backgrounds and white/`currentColor` borders. Tokens must be
- * referenced directly, with a `color-mix` alpha slot so Tailwind opacity modifiers keep working.
+ * referenced directly from `@theme inline`, so Tailwind opacity modifiers can wrap them in `color-mix`.
  */
 describe("popup color tokens (OKLCH-safe Tailwind mapping)", () => {
   it("maps design tokens without re-wrapping OKLCH values in hsl()", () => {
-    const config = readSource("tailwind.config.js");
-    expect(config).not.toContain("hsl(var(");
-    expect(config).toContain("color-mix(");
-    expect(config).toContain('alpha("--border")');
+    const css = readSource("src/popup/index.css");
+    expect(css).not.toContain("hsl(var(");
+    expect(css).toContain("--color-border: var(--border);");
   });
 
-  it("supports opacity modifiers via a Tailwind <alpha-value> slot", () => {
-    expect(readSource("tailwind.config.js")).toContain("<alpha-value>");
+  it("inlines token references so opacity modifiers follow the active theme", () => {
+    expect(readSource("src/popup/index.css")).toContain("@theme inline {");
   });
 
   it("imports the shared OKLCH extension design tokens into the popup CSS entry", () => {

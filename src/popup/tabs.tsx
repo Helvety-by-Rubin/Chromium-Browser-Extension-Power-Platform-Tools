@@ -1,10 +1,7 @@
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
 import { cn } from "./chrome/utils";
 
-/**
- * Local Base UI tabs. `@helvety/ui` no longer exports `./tabs`, and its last
- * shared implementation used Tailwind 4 variants this extension does not compile.
- */
+/** Local Base UI tabs (Base UI marks the active tab with `data-active`). */
 function Tabs({ className, ...props }: TabsPrimitive.Root.Props) {
   return <TabsPrimitive.Root className={cn("flex min-h-0 flex-col", className)} {...props} />;
 }
@@ -21,7 +18,7 @@ function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
   return (
     <TabsPrimitive.Panel
       keepMounted
-      className={cn("outline-none [&[hidden]]:!hidden", className)}
+      className={cn("outline-hidden [&[hidden]]:hidden!", className)}
       {...props}
     />
   );

@@ -2,10 +2,7 @@ import { Radio as RadioPrimitive } from "@base-ui/react/radio";
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group";
 import { cn } from "./chrome/utils";
 
-/**
- * Local Base UI radios. `@helvety/ui` no longer exports `./radio-group`, and its
- * last shared implementation used Tailwind 4 `data-checked:` variants.
- */
+/** Local Base UI radios (Base UI marks the checked item with `data-checked`). */
 function RadioGroup({ className, ...props }: RadioGroupPrimitive.Props) {
   return <RadioGroupPrimitive className={cn("grid w-full gap-3", className)} {...props} />;
 }
@@ -14,7 +11,7 @@ function RadioGroupItem({ className, ...props }: RadioPrimitive.Root.Props) {
   return (
     <RadioPrimitive.Root
       className={cn(
-        "relative flex size-4 shrink-0 items-center justify-center rounded-full border border-input outline-none",
+        "relative flex size-4 shrink-0 items-center justify-center rounded-full border border-input outline-hidden",
         "data-[checked]:border-primary data-[checked]:bg-primary data-[checked]:text-primary-foreground",
         "dark:data-[checked]:bg-primary",
         "focus-visible:ring-2 focus-visible:ring-ring",
