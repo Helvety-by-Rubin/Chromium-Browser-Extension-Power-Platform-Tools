@@ -1,6 +1,6 @@
 {
   "name": "power-platform-configurator",
-  "version": "3.11.7",
+  "version": "3.11.8",
   "private": true,
   "license": "AGPL-3.0-or-later",
   "type": "module",
