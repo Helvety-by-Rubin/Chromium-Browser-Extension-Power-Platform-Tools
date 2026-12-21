@@ -43,16 +43,16 @@
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "prettier": "^3.10.3",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.76.0",
-    "vite": "^8.4.4",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.5",
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@base-ui/react": "^1.9.0",
+    "@base-ui/react": "^1.10.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.94.0",
@@ -64,13 +64,13 @@
     "cross-spawn": "7.1.2",
     "esbuild": "^0.28.2",
     "fast-uri": "3.1.9",
-    "js-yaml": "4.3.2",
-    "systeminformation": "5.33.31",
+    "js-yaml": "4.3.3",
+    "systeminformation": "5.33.38",
     "eslint-plugin-react": {
       "eslint": "$eslint"
     },
     "eslint-plugin-import-x": {
-      "minimatch": "11.0.10"
+      "minimatch": "11.0.21"
     },
     "brace-expansion@1": "1.1.22",
     "@types/react": "^19.3.4",
