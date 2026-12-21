@@ -63,4 +63,4 @@ See README **Validation checklist** for full behavior notes.
 ## Automation
 
 - `npm run predeploy` runs naming/format/lint/type checks, coverage-gated Vitest suites, the build, **`npm run test:dist:built`**, and **`npm run package:zip`**.
-- Validation and packaging are local only; this repository has no remote automation.
+- Packaging and releases are local only; GitHub Actions only runs checks.
