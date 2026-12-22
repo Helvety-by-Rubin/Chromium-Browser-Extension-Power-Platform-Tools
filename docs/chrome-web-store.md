@@ -46,7 +46,7 @@ Explain that the extension adjusts **Power Automate flow/run URLs** on permitted
 | Small promo (440×280)           | `assets/SmallPromoTile_440x280.png`                                                                       |
 | Store screenshot (640×400)      | Capture from the current release before upload; no screenshot is committed to avoid stale UI/version text |
 | Small promo HTML reference      | `assets/chrome web store/smallPromoTile.html`                                                             |
-| Developer mark (About tab only) | `@helvety/extension-chrome/helvety-mark` (`HelvetyMark` in About **Developer**)                           |
+| Developer mark (About tab only) | `src/popup/chrome/helvety-mark` (`HelvetyMark` in About **Developer**)                                    |
 
 ## Pre-submit smoke test
 

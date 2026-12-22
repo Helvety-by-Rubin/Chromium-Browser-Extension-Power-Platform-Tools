@@ -1,6 +1,6 @@
 /**
  * Fail `verify:naming` when superseded names appear in supported text files up to 512 KiB.
- * The scan excludes this script plus node_modules, dist, .git, and the .helvety vendor copy.
+ * The scan excludes this script plus node_modules, dist, and .git.
  * See `scanExtensions` and `forbidden` for the exact scope.
  */
 import { readdirSync, readFileSync, statSync } from "node:fs";
@@ -8,7 +8,7 @@ import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const skipDirNames = new Set(["node_modules", "dist", ".git", ".helvety"]);
+const skipDirNames = new Set(["node_modules", "dist", ".git"]);
 
 /** @type {{ label: string; re: RegExp }[]} */
 const forbidden = [

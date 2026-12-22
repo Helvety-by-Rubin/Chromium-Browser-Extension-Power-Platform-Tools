@@ -1,6 +1,6 @@
 /**
  * Extension UI token profile (strict surfaces, sharp corners).
- * Import after @helvety/ui/globals.css. OKLCH variables (same format as zone apps).
+ * OKLCH variables.
  */
 @layer base {
   :root {

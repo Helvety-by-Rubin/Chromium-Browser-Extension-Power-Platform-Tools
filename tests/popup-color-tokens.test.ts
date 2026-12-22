@@ -11,9 +11,9 @@ function readSource(relativePath: string): string {
 }
 
 /**
- * Guardrail mirroring the monorepo's `packages/ui/src/ui-actions-wiring.test.ts`.
+ * Guardrail for popup color tokens.
  *
- * The shared `@helvety/extension-chrome/extension-tokens.css` design tokens are full OKLCH colors.
+ * The `src/popup/chrome/extension-tokens.css` design tokens are full OKLCH colors.
  * Wrapping them in an `hsl()` color function (the pre-v3.7 pattern) emits invalid `hsl(oklch(...))`,
  * which browsers drop -> missing backgrounds and white/`currentColor` borders. Tokens must be
  * referenced directly from `@theme inline`, so Tailwind opacity modifiers can wrap them in `color-mix`.

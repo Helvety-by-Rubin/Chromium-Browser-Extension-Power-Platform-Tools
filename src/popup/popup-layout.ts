@@ -4,7 +4,6 @@ import { cn } from "./chrome/utils";
  * Central Tailwind class strings for the popup shell and settings UI.
  * Import these constants (and `settingsChoiceRowClass`) from panels and `App.tsx` so padding,
  * section gaps, notification region layout, and choice-card radio rows stay consistent.
- * Do not use `./chrome/popup-shell` `popupChoiceRowClass` in this extension.
  */
 
 /** Fills the fixed 800 × 600 action-popup viewport defined by `index.html`. */
@@ -68,7 +67,7 @@ export const SETTINGS_TEXT_LINK_CLASS =
 export const SETTINGS_DEVELOPER_LINK_CLASS =
   "flex items-center gap-2.5 rounded-none p-2.5 outline-hidden transition-colors hover:bg-muted/60 active:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none";
 
-/** Radio / choice row (consistent padding; replaces package `popupChoiceRowClass` in this popup). */
+/** Radio / choice row (consistent padding). */
 export function settingsChoiceRowClass(selected: boolean): string {
   return cn(
     "flex cursor-pointer items-start gap-3 rounded-none border p-3 transition-colors motion-reduce:transition-none",

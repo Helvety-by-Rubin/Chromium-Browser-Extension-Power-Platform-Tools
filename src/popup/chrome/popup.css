@@ -1,6 +1,6 @@
 /**
  * Themed scrollbars for native `overflow-y-auto` (OS defaults ignore `.dark`).
- * Uses OKLCH design tokens from extension-tokens.css / @helvety/ui/globals.css.
+ * Uses OKLCH design tokens from extension-tokens.css.
  */
 @layer utilities {
   .popup-tab-scroll {

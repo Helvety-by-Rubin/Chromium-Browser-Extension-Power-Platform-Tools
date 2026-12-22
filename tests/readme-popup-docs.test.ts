@@ -24,7 +24,7 @@ describe("README popup and icon documentation", () => {
     const section = readmeSection(readme, "## What it does");
     expect(section).toContain("ppconfigurator");
     expect(section).toContain("PopupHeader");
-    expect(section).toContain("@helvety/extension-chrome");
+    expect(section).toContain("src/popup/chrome/");
     expect(section).toContain("usePopupTheme");
     expect(section).toMatch(/About.*Developer/i);
     expect(section).toContain("Power Automate");
@@ -77,7 +77,7 @@ describe("README popup and icon documentation", () => {
     expect(layout).toContain("persist-powerapps-preference.ts");
     expect(layout).toContain("apply-preferences");
     expect(existsSync(join(repoRoot, "src/popup/popup-layout.ts"))).toBe(true);
-    expect(layout).toContain("@helvety/extension-chrome");
+    expect(layout).toContain("src/popup/chrome/");
     expect(layout).not.toContain("ExtensionMark");
     expect(layout).not.toContain("FlowInspectorLauncherCard");
     expect(layout).not.toContain("src/inspector");

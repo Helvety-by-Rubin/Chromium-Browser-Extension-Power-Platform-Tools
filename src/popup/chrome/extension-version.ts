@@ -5,11 +5,3 @@ export function readExtensionVersion(): string {
   }
   return "";
 }
-
-/** Chromium extension ID (empty outside extension context). */
-export function readExtensionId(): string {
-  if (typeof chrome !== "undefined" && chrome.runtime?.id) {
-    return chrome.runtime.id;
-  }
-  return "";
-}
