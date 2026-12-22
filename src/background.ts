@@ -37,7 +37,7 @@ import {
   type EnforcementPreference,
 } from "./constants";
 import { buildUpdateRulesetOptions } from "./dnr-rulesets";
-import { isMainFrameTabNavigation } from "./navigation-guards";
+import { createRedirectLimiter, isMainFrameTabNavigation } from "./navigation-guards";
 import { createPolicyLoadQueue } from "./policy-load-queue";
 import { isConfiguratorSyncChange, isPowerAppsSyncChange } from "./storage-sync";
 import { PowerAutomateUrlPolicy } from "./url-policy";
@@ -47,6 +47,8 @@ import { PowerAutomateUrlPolicy } from "./url-policy";
  * terminate when idle; after wake this map is empty so we may issue extra updates until it refills.
  */
 const lastCanonicalKeyByTabId: Record<number, string> = Object.create(null);
+
+const redirectLimiter = createRedirectLimiter();
 
 function clearTabCanonicalKey(tabId: number): void {
   delete lastCanonicalKeyByTabId[tabId];
@@ -79,6 +81,9 @@ function enforceCanonicalOnTab(tabId: number, urlValue: string): void {
   }
 
   const nextCanonicalKey = PowerAutomateUrlPolicy.getCanonicalKey(nextUrl);
+  if (!redirectLimiter.allow(tabId, nextCanonicalKey ?? nextUrl, Date.now())) {
+    return;
+  }
   if (nextCanonicalKey) {
     lastCanonicalKeyByTabId[tabId] = nextCanonicalKey;
   }
@@ -154,6 +159,7 @@ chrome.webNavigation.onHistoryStateUpdated.addListener(
 
 chrome.tabs.onRemoved.addListener((tabId) => {
   clearTabCanonicalKey(tabId);
+  redirectLimiter.clear(tabId);
 });
 
 chrome.storage.onChanged.addListener((changes, areaName) => {
