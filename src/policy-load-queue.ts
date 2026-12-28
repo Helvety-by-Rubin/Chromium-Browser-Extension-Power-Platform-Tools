@@ -6,7 +6,6 @@ type ReconcileFn = () => Promise<void>;
 
 export function createPolicyLoadQueue(reconcile: ReconcileFn): {
   scheduleReconcile: () => void;
-  chainAfterTail: (work: () => Promise<void>) => void;
   awaitReconcileCaughtUp: () => Promise<void>;
 } {
   let policyReady: Promise<void> = Promise.resolve();
@@ -21,14 +20,6 @@ export function createPolicyLoadQueue(reconcile: ReconcileFn): {
     policyReady = policyReady.then(safeReconcile, safeReconcile);
   }
 
-  function chainAfterTail(work: () => Promise<void>): void {
-    const safeWork = (): Promise<void> =>
-      work().catch(() => {
-        /* caller should catch and log; queue stays usable */
-      });
-    policyReady = policyReady.then(safeWork, safeWork);
-  }
-
   async function awaitReconcileCaughtUp(): Promise<void> {
     for (;;) {
       const tail = policyReady;
@@ -41,5 +32,5 @@ export function createPolicyLoadQueue(reconcile: ReconcileFn): {
 
   scheduleReconcile();
 
-  return { scheduleReconcile, chainAfterTail, awaitReconcileCaughtUp };
+  return { scheduleReconcile, awaitReconcileCaughtUp };
 }

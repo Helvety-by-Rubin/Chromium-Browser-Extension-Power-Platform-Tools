@@ -20,7 +20,7 @@
     "test:dist": "npm run build && npm run test:dist:built",
     "test:dist:built": "vitest run tests/dist-bundle.test.ts tests/package-dist-zip.test.ts",
     "test:coverage": "vitest run --coverage --exclude tests/dist-bundle.test.ts --exclude tests/package-dist-zip.test.ts",
-    "typecheck": "tsc --noEmit -p tsconfig.typecheck.json",
+    "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
@@ -61,21 +61,8 @@
     "tailwind-merge": "^3.7.3"
   },
   "overrides": {
-    "cross-spawn": "7.1.2",
-    "esbuild": "^0.28.2",
-    "fast-uri": "3.1.9",
-    "js-yaml": "4.3.3",
-    "systeminformation": "5.33.38",
     "eslint-plugin-react": {
       "eslint": "$eslint"
-    },
-    "eslint-plugin-import-x": {
-      "minimatch": "11.0.21"
-    },
-    "brace-expansion@1": "1.1.22",
-    "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
-    "react": "$react",
-    "react-dom": "$react-dom"
+    }
   }
 }

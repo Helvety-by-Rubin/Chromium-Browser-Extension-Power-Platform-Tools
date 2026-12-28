@@ -13,7 +13,6 @@ import {
   SETTINGS_SECTION_CLASS,
 } from "../popup-layout";
 import { HelvetyMark } from "../chrome/helvety-mark";
-import { SettingsBusyHint } from "./SettingsBusyHint";
 import { SettingsChoiceRow } from "./SettingsChoiceRow";
 import { SettingsDeveloperLink } from "./SettingsDeveloperLink";
 import { SettingsMutedList } from "./SettingsMutedList";
@@ -24,16 +23,10 @@ import { SettingsTextLink } from "./SettingsTextLink";
 type AboutPanelProps = {
   extensionVersion: string;
   themePreference: ThemePreference;
-  themeLoaded: boolean;
   onSaveTheme: (next: ThemePreference) => void;
 };
 
-export function AboutPanel({
-  extensionVersion,
-  themePreference,
-  themeLoaded,
-  onSaveTheme,
-}: AboutPanelProps) {
+export function AboutPanel({ extensionVersion, themePreference, onSaveTheme }: AboutPanelProps) {
   return (
     <SettingsTabPanel>
       <section className={SETTINGS_SECTION_CLASS}>
@@ -58,7 +51,6 @@ export function AboutPanel({
               Appearance
             </span>
           }
-          trailing={themeLoaded ? null : <SettingsBusyHint mode="loading" />}
           description="If nothing is saved yet, light or dark is chosen from your system theme. Your choice below is saved on this device only."
         />
         <RadioGroup

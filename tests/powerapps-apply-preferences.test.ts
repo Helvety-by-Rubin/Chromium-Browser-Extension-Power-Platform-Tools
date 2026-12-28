@@ -29,7 +29,6 @@ function chromePrefsStub(
         get: vi.fn().mockResolvedValue(prefs),
       },
     },
-    runtime: { lastError: undefined },
     scripting: { executeScript },
     tabs: { query: tabsQuery ?? vi.fn().mockResolvedValue([]) },
   } as unknown as typeof chrome;
@@ -491,6 +490,48 @@ describe("schedulePowerAppsApplyForTab concurrency", () => {
     await vi.waitFor(() => {
       expect(executeScript).toHaveBeenCalledTimes(2);
     });
+  });
+
+  it("re-runs with the preferences stored after the in-flight apply started", async () => {
+    let resolveFirst!: (value: unknown) => void;
+    const executeScript = vi
+      .fn()
+      .mockImplementationOnce(
+        () =>
+          new Promise((resolve) => {
+            resolveFirst = resolve;
+          }),
+      )
+      .mockResolvedValue([{ result: { ok: true, action: "unhide", unhidden: 1 } }]);
+    const prefs = { powerAppsHiddenFields: "show", powerAppsReadOnly: "lock" };
+    vi.stubGlobal("chrome", chromePrefsStub(prefs, executeScript));
+
+    schedulePowerAppsApplyForTab(TAB_ID);
+    await vi.advanceTimersByTimeAsync(150);
+    prefs.powerAppsReadOnly = "unlock";
+    schedulePowerAppsApplyForTab(TAB_ID);
+    await vi.advanceTimersByTimeAsync(150);
+
+    resolveFirst([{ result: { ok: true, action: "unhide", unhidden: 1 } }]);
+    await vi.waitFor(() => {
+      expect(executeScript).toHaveBeenLastCalledWith(expect.objectContaining({ args: ["unlock"] }));
+    });
+  });
+
+  it("stops retrying once enforcement is turned off", async () => {
+    const executeScript = vi
+      .fn()
+      .mockResolvedValue([{ result: { ok: false, action: "unhide", error: "no_form_context" } }]);
+    const prefs = { powerAppsHiddenFields: "show", powerAppsReadOnly: "lock" };
+    vi.stubGlobal("chrome", chromePrefsStub(prefs, executeScript));
+
+    schedulePowerAppsApplyForTab(TAB_ID);
+    await vi.advanceTimersByTimeAsync(150);
+    expect(executeScript).toHaveBeenCalledTimes(1);
+
+    prefs.powerAppsHiddenFields = "hide";
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(executeScript).toHaveBeenCalledTimes(1);
   });
 
   it("does not stack retry timers when apply fails twice before retry fires", async () => {

@@ -40,12 +40,7 @@ export function SettingsStatusAlert({
     variant === "loading" ? "loading" : variant === "error" ? "destructive" : variant;
 
   return (
-    <Alert
-      variant={alertVariant}
-      role={variant === "error" ? "alert" : "status"}
-      aria-live={variant === "error" ? "assertive" : "polite"}
-      className={cn(POPUP_NOTIFICATION_ALERT_CLASS, "items-center")}
-    >
+    <Alert variant={alertVariant} className={cn(POPUP_NOTIFICATION_ALERT_CLASS, "items-center")}>
       {showSpinner || variant === "loading" ? (
         <StatusIcon variant="loading" />
       ) : (

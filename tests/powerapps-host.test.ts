@@ -8,14 +8,15 @@ import { describe, expect, it } from "vitest";
 import {
   DATAVERSE_ORG_HOST_SUFFIXES,
   hostMatchesDynamicsOrgPattern,
-  hostMatchesPowerAppsManifestPattern,
   isPowerAppsHostUrl,
-  isValidChromeHostMatchPattern,
   POWERAPPS_HOST_PERMISSIONS,
   POWERAPPS_URL_PATTERNS,
 } from "../src/powerapps/constants";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
+
+/** Chrome allows at most one `*` in the host, and only as the first label. */
+const CHROME_HOST_MATCH_PATTERN = /^(\*|https):\/\/(\*\.)?[^*/]+\/\*$/;
 
 const CRM17_RECORD_FORM =
   "https://oms-test.crm17.dynamics.com/main.aspx?appid=b68b1477-2bdb-f011-8543-6045bd2b0ce1&pagetype=entityrecord&etn=eth_order&id=c7152972-4009-4f53-a0e9-7a5dfac4c956";
@@ -105,19 +106,11 @@ describe("POWERAPPS manifest constants drift", () => {
 
   it("declared match patterns use only Chrome-valid host wildcards", () => {
     for (const pattern of POWERAPPS_URL_PATTERNS) {
-      expect(isValidChromeHostMatchPattern(pattern)).toBe(true);
+      expect(pattern).toMatch(CHROME_HOST_MATCH_PATTERN);
     }
     for (const pattern of POWERAPPS_HOST_PERMISSIONS) {
-      expect(isValidChromeHostMatchPattern(pattern)).toBe(true);
+      expect(pattern).toMatch(CHROME_HOST_MATCH_PATTERN);
     }
-    expect(isValidChromeHostMatchPattern("https://*.*.dynamics.com/*")).toBe(false);
-    expect(isValidChromeHostMatchPattern("not-a-pattern")).toBe(false);
-    expect(isValidChromeHostMatchPattern("https://foo.*.bar/*")).toBe(false);
-  });
-
-  it("hostMatchesPowerAppsManifestPattern accepts apps.powerapps.com", () => {
-    expect(hostMatchesPowerAppsManifestPattern("apps.powerapps.com")).toBe(true);
-    expect(hostMatchesPowerAppsManifestPattern("example.com")).toBe(false);
   });
 });
 
@@ -132,7 +125,6 @@ describe("isPowerAppsHostUrl vs manifest cluster coverage", () => {
     expect(isPowerAppsHostUrl(url)).toBe(true);
     const hostname = new URL(url).hostname;
     expect(hostMatchesDynamicsOrgPattern(hostname)).toBe(true);
-    expect(hostMatchesPowerAppsManifestPattern(hostname)).toBe(true);
   });
 
   it("every DATAVERSE_ORG_HOST_SUFFIXES entry has org host permission in manifest constants", () => {

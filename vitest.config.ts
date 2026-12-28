@@ -3,14 +3,14 @@ import { defineConfig } from "vitest/config";
 /**
  * Coverage is scoped to modules exercised directly by unit tests. Browser entry points
  * (`background`, `content`, `content-powerapps`), the Power Apps injection bridge,
- * the React popup shell/components, local tabs and radio primitives, `persist-policy-preference.ts`, and `policy-popup-log.ts`
+ * the React popup shell/components, local tabs and radio primitives, and `persist-policy-preference.ts`
  * are excluded so thresholds reflect logic executed in Node. Popup source structure (layout,
- * SettingsChoiceRow, SettingsBusyHint, tab host, notification region) is guarded by
+ * SettingsChoiceRow, tab host, notification region) is guarded by
  * `tests/popup-chrome.test.ts`,
  * `tests/popup-layout.test.ts`, `tests/popup-notification-ui.test.ts`,
  * `tests/popup-notification-visibility.test.ts`, `tests/infer-settings-status-variant.test.ts`,
  * `tests/persist-status-messages.test.ts`, `tests/popup-settings-copy.test.ts`,
- * `tests/settings-busy-hint.test.ts`, and docs drift tests. Generated viewport-sizing, active-tab, and reduced-motion
+ * and docs drift tests. Generated viewport-sizing, active-tab, and reduced-motion
  * CSS is asserted separately by `tests/dist-bundle.test.ts` under `test:dist`, outside coverage.
  * Power Apps is guarded by
  * `tests/powerapps-*.test.ts` (inject script behavior, apply-form-actions, constants,
@@ -38,7 +38,6 @@ export default defineConfig({
         "src/popup/radio-group.tsx",
         "src/popup/main.tsx",
         "src/popup/persist-policy-preference.ts",
-        "src/popup/policy-popup-log.ts",
         "src/powerapps/apply-form-actions.ts",
         "src/popup/components/**",
         "src/popup/chrome/**",

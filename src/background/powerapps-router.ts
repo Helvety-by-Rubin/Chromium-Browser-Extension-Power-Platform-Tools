@@ -9,7 +9,6 @@ import {
 import {
   POWERAPPS_MESSAGE,
   type PowerAppsApplyPreferencesActiveTabRequest,
-  type PowerAppsApplyPreferencesActiveTabResponse,
   type PowerAppsScheduleApplyRequest,
 } from "../powerapps/constants";
 
@@ -43,7 +42,7 @@ export function installPowerAppsRouter(): void {
 
     if (isApplyPreferencesActiveTabMessage(message)) {
       void (async () => {
-        const response = await handleApplyPreferencesActiveTab();
+        const response = await applyPowerAppsPreferencesOnActiveTab();
         sendResponse(response);
       })();
       return true;
@@ -51,10 +50,6 @@ export function installPowerAppsRouter(): void {
 
     return false;
   });
-}
-
-async function handleApplyPreferencesActiveTab(): Promise<PowerAppsApplyPreferencesActiveTabResponse> {
-  return applyPowerAppsPreferencesOnActiveTab();
 }
 
 /** Fan-out when sync prefs change (called from background storage listener). */

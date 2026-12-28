@@ -53,8 +53,6 @@ function formatPowerAppsActionErrorMessage(
       );
     case "no_controls_updated":
       return appendDetail("No applicable form elements needed changing.", detail);
-    case "scripting_unavailable":
-      return appendDetail("The browser scripting API is not available for this extension.", detail);
     case "inject_no_result":
       return appendDetail(
         "Could not run on this page. Use a record form (not a list or dashboard), reload the page, and try again.",

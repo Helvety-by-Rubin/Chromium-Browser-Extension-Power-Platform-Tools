@@ -27,13 +27,9 @@ export function usePopupTheme(storageKey: string): {
         if (cancelled) {
           return;
         }
-        const raw = localResult[storageKey];
-        const theme = parseThemePreference(raw);
+        const theme = parseThemePreference(localResult[storageKey]);
         setThemePreference(theme);
         applyThemeClassToDocument(resolveIsDark(theme));
-        if (raw !== theme) {
-          void chrome.storage.local.set({ [storageKey]: theme });
-        }
         setThemeLoaded(true);
       })
       .catch(() => {

@@ -41,7 +41,7 @@ Explain that the extension adjusts **Power Automate flow/run URLs** on permitted
 | Extension icons                 | `public/icons/ppconfigurator_{16,32,48,128}.png`                                                          |
 | Toolbar / action icons          | Same paths via manifest `action.default_icon`                                                             |
 | Popup tab product marks         | `public/icons/Power_Automate_Scalable.svg`, `Power_Apps_Scalable.svg` via `TabProductIcon`                |
-| Popup header icon (48px source) | `assets/ppconfigurator_48.png` via `PopupHeader`                                                          |
+| Popup header icon (48px source) | `public/icons/ppconfigurator_48.png` via `PopupHeader`                                                    |
 | Marquee promo (1400×560)        | `assets/MarqueePromoTile_1400x560.png`                                                                    |
 | Small promo (440×280)           | `assets/SmallPromoTile_440x280.png`                                                                       |
 | Store screenshot (640×400)      | Capture from the current release before upload; no screenshot is committed to avoid stale UI/version text |

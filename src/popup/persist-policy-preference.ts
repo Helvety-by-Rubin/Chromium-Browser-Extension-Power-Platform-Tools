@@ -1,6 +1,5 @@
 import type { EnforcementPreference } from "../constants";
 import { POWER_AUTOMATE_PERSIST_STATUS } from "./persist-status-messages";
-import { policyPopupLog } from "./policy-popup-log";
 import { reloadFocusedTargetTabIfApplicable } from "./reload-focused-target-tab";
 
 type PersistPolicyMountRef = { current: boolean };
@@ -9,11 +8,10 @@ type PersistPolicyMountRef = { current: boolean };
  * Writes policy keys to `chrome.storage.sync`, then optionally reloads the focused flow/run tab.
  * Used by the Power Automate popup tab for flow designer (`enforcedV3`) and survey (`v3surveyEnabled`)
  * saves — keeps one implementation for notification messages (`persist-status-messages.ts`),
- * busy flags, logging, and error handling (including reload outcome status text).
+ * busy flags, and error handling (including reload outcome status text).
  */
 export async function persistPolicyPreferenceAndOptionalReload(options: {
   storagePatch: Record<string, string>;
-  logLabel: string;
   /** Called after a successful sync write, so survey saves see up-to-date flow designer mode from refs. */
   getReloadPreference: () => EnforcementPreference;
   mountedRef: PersistPolicyMountRef;
@@ -28,7 +26,6 @@ export async function persistPolicyPreferenceAndOptionalReload(options: {
 }): Promise<void> {
   const {
     storagePatch,
-    logLabel,
     getReloadPreference,
     mountedRef,
     beginSyncWrite,
@@ -41,9 +38,6 @@ export async function persistPolicyPreferenceAndOptionalReload(options: {
     onResyncHardFailure,
   } = options;
 
-  const t0 = performance.now();
-  policyPopupLog(`${logLabel} save: job start`, { keys: Object.keys(storagePatch) });
-
   clearPendingStatusDismiss();
   beginSyncWrite();
   setStatus(POWER_AUTOMATE_PERSIST_STATUS.saving);
@@ -52,13 +46,7 @@ export async function persistPolicyPreferenceAndOptionalReload(options: {
   try {
     await chrome.storage.sync.set(storagePatch);
     storageOk = true;
-    policyPopupLog(`${logLabel} save: storage.sync.set ok`, {
-      ms: Math.round(performance.now() - t0),
-    });
-  } catch (error: unknown) {
-    policyPopupLog(`${logLabel} save: storage.sync.set failed`, {
-      error: error instanceof Error ? error.message : String(error),
-    });
+  } catch {
     if (!mountedRef.current) {
       return;
     }
@@ -75,10 +63,6 @@ export async function persistPolicyPreferenceAndOptionalReload(options: {
     }
   } finally {
     endSyncWrite();
-    policyPopupLog(`${logLabel} save: persist barrier cleared`, {
-      storageOk,
-      ms: Math.round(performance.now() - t0),
-    });
   }
 
   if (!mountedRef.current) {

@@ -7,10 +7,6 @@ import {
   DEFAULT_ENFORCEMENT_PREFERENCE,
   DNR_RULESET_CLASSIC_EDITOR_ID,
   DNR_RULESET_NEW_DESIGNER_ID,
-  needsDefaultEnforcedV3Seed,
-  needsDefaultPowerAppsHiddenFieldsSeed,
-  needsDefaultPowerAppsReadOnlySeed,
-  needsDefaultV3SurveyEnabledSeed,
   parseEnforcementPreference,
   parsePowerAppsHiddenFieldsMode,
   parsePowerAppsReadOnlyMode,
@@ -90,37 +86,6 @@ describe("parseEnforcementPreference", () => {
   });
 });
 
-describe("needsDefaultEnforcedV3Seed", () => {
-  it("is false when storage already has a valid literal", () => {
-    expect(needsDefaultEnforcedV3Seed("true")).toBe(false);
-    expect(needsDefaultEnforcedV3Seed("false")).toBe(false);
-    expect(needsDefaultEnforcedV3Seed("off")).toBe(false);
-  });
-
-  it("is true for missing or invalid persisted values", () => {
-    expect(needsDefaultEnforcedV3Seed(undefined)).toBe(true);
-    expect(needsDefaultEnforcedV3Seed(null)).toBe(true);
-    expect(needsDefaultEnforcedV3Seed("")).toBe(true);
-    expect(needsDefaultEnforcedV3Seed("TRUE")).toBe(true);
-    expect(needsDefaultEnforcedV3Seed("OFF")).toBe(true);
-  });
-});
-
-describe("needsDefaultV3SurveyEnabledSeed", () => {
-  it("is false for strict true or false strings", () => {
-    expect(needsDefaultV3SurveyEnabledSeed("true")).toBe(false);
-    expect(needsDefaultV3SurveyEnabledSeed("false")).toBe(false);
-  });
-
-  it("is true for missing or invalid values", () => {
-    expect(needsDefaultV3SurveyEnabledSeed(undefined)).toBe(true);
-    expect(needsDefaultV3SurveyEnabledSeed(null)).toBe(true);
-    expect(needsDefaultV3SurveyEnabledSeed("")).toBe(true);
-    expect(needsDefaultV3SurveyEnabledSeed("TRUE")).toBe(true);
-    expect(needsDefaultV3SurveyEnabledSeed(1)).toBe(true);
-  });
-});
-
 /** Parsed from sync `v3surveyEnabled`: `true` = Show, `false` = Hide (default). */
 describe("parseV3SurveyEnabled", () => {
   it("is true only for strict string true", () => {
@@ -166,10 +131,6 @@ describe("storage and default mode constants", () => {
     expect(parsePowerAppsHiddenFieldsMode("SHOW")).toBe("hide");
     expect(parsePowerAppsReadOnlyMode("unlock")).toBe("unlock");
     expect(parsePowerAppsPreferencesFromSync({})).toEqual({ hidden: "hide", readOnly: "lock" });
-    expect(needsDefaultPowerAppsHiddenFieldsSeed(undefined)).toBe(true);
-    expect(needsDefaultPowerAppsReadOnlySeed("lock")).toBe(false);
-    expect(needsDefaultPowerAppsReadOnlySeed("unlock")).toBe(false);
-    expect(needsDefaultPowerAppsHiddenFieldsSeed("show")).toBe(false);
     expect(STORAGE_KEY_POWERAPPS_HIDDEN_FIELDS).toBe("powerAppsHiddenFields");
     expect(STORAGE_KEY_POWERAPPS_READ_ONLY).toBe("powerAppsReadOnly");
   });

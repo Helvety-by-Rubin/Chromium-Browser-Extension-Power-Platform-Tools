@@ -19,21 +19,11 @@ import {
 import { installPowerAppsEnforcementListeners } from "./powerapps/apply-preferences";
 import { applyToolbarBadgeForEnforcement } from "./action-badge";
 import {
-  DEFAULT_ENFORCED_V3,
-  needsDefaultEnforcedV3Seed,
-  needsDefaultPowerAppsHiddenFieldsSeed,
-  needsDefaultPowerAppsReadOnlySeed,
-  needsDefaultV3SurveyEnabledSeed,
   parseEnforcementPreference,
   parseV3SurveyEnabled,
-  DEFAULT_POWERAPPS_HIDDEN_FIELDS,
-  DEFAULT_POWERAPPS_READ_ONLY,
   STORAGE_KEY_ENFORCED_V3,
-  STORAGE_KEY_POWERAPPS_HIDDEN_FIELDS,
-  STORAGE_KEY_POWERAPPS_READ_ONLY,
   STORAGE_KEY_V3SURVEY_ENABLED,
   SYNC_POLICY_KEYS,
-  POWERAPPS_SYNC_KEYS,
   type EnforcementPreference,
 } from "./constants";
 import { buildUpdateRulesetOptions } from "./dnr-rulesets";
@@ -42,54 +32,21 @@ import { createPolicyLoadQueue } from "./policy-load-queue";
 import { isConfiguratorSyncChange, isPowerAppsSyncChange } from "./storage-sync";
 import { PowerAutomateUrlPolicy } from "./url-policy";
 
-/**
- * Dedupes redundant `tabs.update` calls per tab. Not persisted: MV3 extension service workers can
- * terminate when idle; after wake this map is empty so we may issue extra updates until it refills.
- */
-const lastCanonicalKeyByTabId: Record<number, string> = Object.create(null);
-
 const redirectLimiter = createRedirectLimiter();
 
-function clearTabCanonicalKey(tabId: number): void {
-  delete lastCanonicalKeyByTabId[tabId];
-}
-
 function enforceCanonicalOnTab(tabId: number, urlValue: string): void {
-  if (PowerAutomateUrlPolicy.isEnforcementPaused()) {
-    clearTabCanonicalKey(tabId);
-    return;
-  }
-
-  if (!PowerAutomateUrlPolicy.isTargetUrl(urlValue)) {
-    clearTabCanonicalKey(tabId);
-    return;
-  }
-
-  const incomingCanonicalKey = PowerAutomateUrlPolicy.getCanonicalKey(urlValue);
-  if (incomingCanonicalKey && lastCanonicalKeyByTabId[tabId] === incomingCanonicalKey) {
-    return;
-  }
-
   const nextUrl = PowerAutomateUrlPolicy.canonicalizeToEnforced(urlValue);
   if (!nextUrl) {
-    if (incomingCanonicalKey) {
-      lastCanonicalKeyByTabId[tabId] = incomingCanonicalKey;
-    } else {
-      clearTabCanonicalKey(tabId);
-    }
     return;
   }
 
-  const nextCanonicalKey = PowerAutomateUrlPolicy.getCanonicalKey(nextUrl);
-  if (!redirectLimiter.allow(tabId, nextCanonicalKey ?? nextUrl, Date.now())) {
+  const target = PowerAutomateUrlPolicy.getCanonicalKey(nextUrl) ?? nextUrl;
+  if (!redirectLimiter.allow(tabId, target, Date.now())) {
     return;
-  }
-  if (nextCanonicalKey) {
-    lastCanonicalKeyByTabId[tabId] = nextCanonicalKey;
   }
 
   void chrome.tabs.update(tabId, { url: nextUrl }).catch(() => {
-    clearTabCanonicalKey(tabId);
+    /* Tab closed before the redirect. */
   });
 }
 
@@ -158,7 +115,6 @@ chrome.webNavigation.onHistoryStateUpdated.addListener(
 );
 
 chrome.tabs.onRemoved.addListener((tabId) => {
-  clearTabCanonicalKey(tabId);
   redirectLimiter.clear(tabId);
 });
 
@@ -172,39 +128,7 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
   }
 });
 
-chrome.runtime.onInstalled.addListener((details) => {
-  policyQueue.chainAfterTail(async () => {
-    try {
-      if (details.reason === "install") {
-        const existing = await chrome.storage.sync.get([
-          ...SYNC_POLICY_KEYS,
-          ...POWERAPPS_SYNC_KEYS,
-        ]);
-        const rawMode = existing[STORAGE_KEY_ENFORCED_V3];
-        const rawSurvey = existing[STORAGE_KEY_V3SURVEY_ENABLED];
-        const rawHidden = existing[STORAGE_KEY_POWERAPPS_HIDDEN_FIELDS];
-        const rawReadOnly = existing[STORAGE_KEY_POWERAPPS_READ_ONLY];
-        const toSet: Record<string, string> = {};
-        if (needsDefaultEnforcedV3Seed(rawMode)) {
-          toSet[STORAGE_KEY_ENFORCED_V3] = DEFAULT_ENFORCED_V3;
-        }
-        if (needsDefaultV3SurveyEnabledSeed(rawSurvey)) {
-          toSet[STORAGE_KEY_V3SURVEY_ENABLED] = "false";
-        }
-        if (needsDefaultPowerAppsHiddenFieldsSeed(rawHidden)) {
-          toSet[STORAGE_KEY_POWERAPPS_HIDDEN_FIELDS] = DEFAULT_POWERAPPS_HIDDEN_FIELDS;
-        }
-        if (needsDefaultPowerAppsReadOnlySeed(rawReadOnly)) {
-          toSet[STORAGE_KEY_POWERAPPS_READ_ONLY] = DEFAULT_POWERAPPS_READ_ONLY;
-        }
-        if (Object.keys(toSet).length > 0) {
-          await chrome.storage.sync.set(toSet);
-        }
-      }
-      await reconcileFromStorage();
-      onPowerAppsSyncStorageChanged();
-    } catch (error) {
-      console.error("[power-platform-configurator] onInstalled policy chain failed", error);
-    }
-  });
+chrome.runtime.onInstalled.addListener(() => {
+  policyQueue.scheduleReconcile();
+  onPowerAppsSyncStorageChanged();
 });

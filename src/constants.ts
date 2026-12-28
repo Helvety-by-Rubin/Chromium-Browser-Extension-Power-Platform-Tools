@@ -73,16 +73,6 @@ export function parseEnforcementPreference(value: unknown): EnforcementPreferenc
   return DEFAULT_ENFORCEMENT_PREFERENCE;
 }
 
-/** True when install-time seeding should write {@link DEFAULT_ENFORCEMENT_PREFERENCE}. */
-export function needsDefaultEnforcedV3Seed(raw: unknown): boolean {
-  return raw !== "true" && raw !== "false" && raw !== "off";
-}
-
-/** True when install-time seeding should write `"false"` for survey Hide (`v3surveyEnabled`). */
-export function needsDefaultV3SurveyEnabledSeed(raw: unknown): boolean {
-  return raw !== "true" && raw !== "false";
-}
-
 /**
  * `true` when sync stores `"true"` (survey **Show** — normalize in-URL `v3survey` to `true` only).
  * `false` or missing means **Hide** (default): `v3survey=false` on rewrites.
@@ -112,12 +102,4 @@ export function parsePowerAppsPreferencesFromSync(
     hidden: parsePowerAppsHiddenFieldsMode(result[STORAGE_KEY_POWERAPPS_HIDDEN_FIELDS]),
     readOnly: parsePowerAppsReadOnlyMode(result[STORAGE_KEY_POWERAPPS_READ_ONLY]),
   };
-}
-
-export function needsDefaultPowerAppsHiddenFieldsSeed(raw: unknown): boolean {
-  return raw !== "hide" && raw !== "show";
-}
-
-export function needsDefaultPowerAppsReadOnlySeed(raw: unknown): boolean {
-  return raw !== "lock" && raw !== "unlock";
 }

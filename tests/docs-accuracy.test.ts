@@ -44,7 +44,6 @@ describe("README and docs accuracy (current product scope)", () => {
     expect(section).toContain("React + Tailwind + Base UI");
     expect(section).not.toContain("React + Tailwind + Radix");
     expect(section).toContain("SettingsChoiceRow");
-    expect(section).toContain("SettingsBusyHint");
     expect(section).toContain("POPUP_SYNC_SETTINGS_KEYS");
     expect(section).toMatch(/stay enabled|full.row/i);
     expect(section).not.toMatch(/radio groups are disabled only while/i);
@@ -77,7 +76,7 @@ describe("README and docs accuracy (current product scope)", () => {
     expect(section).toMatch(/record form/i);
     expect(section).toMatch(/floating alert/i);
     expect(section).toMatch(/SettingsInfoAlert|SettingsStatusAlert/i);
-    expect(section).toMatch(/SettingsBusyHint|stay enabled/i);
+    expect(section).toMatch(/stay enabled/i);
     expect(section).toMatch(/reload open record forms|Reload the flow or run page/i);
     expect(section).toMatch(/informational active-tab guidance|could not be applied/i);
     expect(section).not.toMatch(/radios briefly disable only while/i);
@@ -113,16 +112,10 @@ describe("README and docs accuracy (current product scope)", () => {
     expect(section).not.toMatch(/only sends `pp:powerapps:apply-form-action`/i);
   });
 
-  it("does not overstate isolated-world History API interception", () => {
+  it("attributes page-world History API handling to webNavigation", () => {
     const whatItDoes = readmeSection(readme, "## What it does");
-    expect(whatItDoes).toMatch(
-      /isolated-world History wrappers do not intercept page-world `pushState` \/ `replaceState`/i,
-    );
     expect(whatItDoes).toMatch(/webNavigation\.onHistoryStateUpdated/i);
     expect(readme).toMatch(/late same-document.*may require a page reload/i);
-    expect(readRepoFile("src/content-powerapps.ts")).toMatch(
-      /do not intercept page-world `pushState`/i,
-    );
   });
 
   it("repository layout documents powerapps inject and ISOLATED content-powerapps", () => {
@@ -140,7 +133,6 @@ describe("README and docs accuracy (current product scope)", () => {
     const layout = readmeSection(readme, "## Repository layout");
     expect(layout).toContain("popup-layout.ts");
     expect(layout).toContain("SettingsChoiceRow");
-    expect(layout).toContain("SettingsBusyHint");
     expect(layout).toContain("PopupNotificationRegion");
     expect(layout).toContain("SettingsInfoAlert");
     expect(layout).toContain("SettingsTabPanel");
@@ -156,12 +148,10 @@ describe("README and docs accuracy (current product scope)", () => {
   it("popup settings components exist on disk", () => {
     expect(existsSync(join(repoRoot, "src/popup/components/SettingsChoiceRow.tsx"))).toBe(true);
     expect(existsSync(join(repoRoot, "src/popup/components/SettingsSectionHeader.tsx"))).toBe(true);
-    expect(existsSync(join(repoRoot, "src/popup/components/SettingsBusyHint.tsx"))).toBe(true);
     expect(existsSync(join(repoRoot, "src/popup/components/PopupNotificationRegion.tsx"))).toBe(
       true,
     );
     expect(existsSync(join(repoRoot, "src/popup/components/SettingsInfoAlert.tsx"))).toBe(true);
-    expect(existsSync(join(repoRoot, "tests/settings-busy-hint.test.ts"))).toBe(true);
     expect(existsSync(join(repoRoot, "tests/popup-layout.test.ts"))).toBe(true);
     expect(existsSync(join(repoRoot, "tests/popup-notification-ui.test.ts"))).toBe(true);
     expect(existsSync(join(repoRoot, "tests/popup-notification-visibility.test.ts"))).toBe(true);

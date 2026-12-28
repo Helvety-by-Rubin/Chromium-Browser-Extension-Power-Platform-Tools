@@ -140,7 +140,7 @@ export async function applyPowerAppsPreferencesOnTabWithRetries(
   return results;
 }
 
-function scheduleRetry(tabId: number, prefs: PowerAppsPreferences, state: TabScheduleState): void {
+function scheduleRetry(tabId: number, state: TabScheduleState): void {
   const delay = getRetryDelayMs(state.attempt);
   if (delay === null) {
     clearTabRetry(state);
@@ -150,18 +150,12 @@ function scheduleRetry(tabId: number, prefs: PowerAppsPreferences, state: TabSch
   state.attempt += 1;
   state.retryTimerId = setTimeout(() => {
     state.retryTimerId = null;
-    void runApplyForTab(tabId, prefs);
+    void runApplyForTab(tabId);
   }, delay);
 }
 
-async function runApplyForTab(tabId: number, prefs: PowerAppsPreferences): Promise<void> {
+async function runApplyForTab(tabId: number): Promise<void> {
   const state = getOrCreateTabState(tabId);
-
-  if (!isPowerAppsEnforcementActive(prefs)) {
-    clearTabRetry(state);
-    state.pending = false;
-    return;
-  }
 
   if (state.inFlight) {
     state.pending = true;
@@ -171,10 +165,15 @@ async function runApplyForTab(tabId: number, prefs: PowerAppsPreferences): Promi
   state.inFlight = true;
   state.pending = false;
   try {
+    const prefs = await readPowerAppsPreferencesFromStorage();
+    if (!isPowerAppsEnforcementActive(prefs)) {
+      clearTabRetry(state);
+      return;
+    }
     const results = await applyPowerAppsPreferencesOnTab(tabId, prefs);
     const needsRetry = results.some((r) => shouldRetryResult(r));
     if (needsRetry && state.retryTimerId === null) {
-      scheduleRetry(tabId, prefs, state);
+      scheduleRetry(tabId, state);
     } else if (!needsRetry) {
       clearTabRetry(state);
     }
@@ -182,10 +181,11 @@ async function runApplyForTab(tabId: number, prefs: PowerAppsPreferences): Promi
     state.inFlight = false;
     if (state.pending) {
       state.pending = false;
-      void runApplyForTab(tabId, prefs);
+      void runApplyForTab(tabId);
     }
   }
 }
+
 export function schedulePowerAppsApplyForTab(tabId: number): void {
   const state = getOrCreateTabState(tabId);
 
@@ -195,15 +195,8 @@ export function schedulePowerAppsApplyForTab(tabId: number): void {
 
   state.debounceTimerId = setTimeout(() => {
     state.debounceTimerId = null;
-    void (async () => {
-      const prefs = await readPowerAppsPreferencesFromStorage();
-      if (!isPowerAppsEnforcementActive(prefs)) {
-        clearTabRetry(state);
-        return;
-      }
-      clearTabRetry(state);
-      await runApplyForTab(tabId, prefs);
-    })();
+    clearTabRetry(state);
+    void runApplyForTab(tabId);
   }, APPLY_DEBOUNCE_MS);
 }
 

@@ -124,11 +124,11 @@ describe("formatPowerAppsPreferencesApplyStatus", () => {
       ok: false,
       results: [
         { ok: false, action: "unhide", error: "host_not_permitted", detail: "manifest" },
-        { ok: false, action: "unlock", error: "scripting_unavailable" },
+        { ok: false, action: "unlock", error: "no_active_tab" },
       ],
     });
     expect(status.variant).toBe("error");
     expect(status.message).toContain("browser's extensions page");
-    expect(status.message).toContain("browser scripting API");
+    expect(status.message).toContain("No active browser tab");
   });
 });

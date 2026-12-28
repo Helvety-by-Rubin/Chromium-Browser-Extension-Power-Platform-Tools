@@ -52,9 +52,5 @@ export function inferSettingsStatusVariant(
     }
   }
 
-  if (trimmed.includes("reload")) {
-    return "info";
-  }
-
   return "info";
 }

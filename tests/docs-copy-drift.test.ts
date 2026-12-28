@@ -43,7 +43,6 @@ const POPUP_SETTINGS_SOURCE_PATHS = [
   "src/popup/components/SettingsTabPanel.tsx",
   "src/popup/components/SettingsChoiceRow.tsx",
   "src/popup/components/SettingsSectionHeader.tsx",
-  "src/popup/components/SettingsBusyHint.tsx",
   "src/popup/components/PopupNotificationRegion.tsx",
   "src/popup/components/SettingsStatusAlert.tsx",
   "src/popup/components/SettingsInfoAlert.tsx",
@@ -79,11 +78,9 @@ const LEGACY_POPUP_NOTIFICATION_DOC_PHRASES = [
   /top status spinner/i,
   /plus a top status/i,
   /section hints show \*\*Saving/i,
-  /SettingsBusyHint\*\* on each section shows \*\*Saving/i,
   /hints show \*\*Saving…\*\* \/ \*\*Reloading tab/i,
   /The status line should show success/i,
   /confirm the status line \(/i,
-  /while \*\*SettingsBusyHint\*\* and the status line show progress/i,
 ] as const;
 
 /** Power Apps popup used action buttons before radio settings (Hide/Show, Lock/Unlock). */
@@ -368,7 +365,7 @@ describe("documentation and comment copy (no legacy Editor/Survey tabs or Flow I
     }
     const panel = readRepoFile("src/popup/components/PowerAppsPanel.tsx");
     const app = readRepoFile("src/popup/App.tsx");
-    expect(panel).toMatch(/persistPowerAppsPreference|SettingsBusyHint/i);
+    expect(panel).toContain("persistPowerAppsPreference");
     expect(panel).toMatch(/applies on\s+supported form loads and detected navigation/i);
     expect(app).toMatch(/POPUP_SYNC_SETTINGS_KEYS|parsePowerAppsPreferencesFromSync/i);
     expect(panel).not.toMatch(/chrome\.storage\.sync/);
@@ -401,7 +398,7 @@ describe("documentation and comment copy (no legacy Editor/Survey tabs or Flow I
       for (const pattern of OUTDATED_POPUP_RADIO_DISABLE_COPY) {
         expect(text).not.toMatch(pattern);
       }
-      expect(text).toMatch(/SettingsBusyHint|POPUP_SYNC_SETTINGS_KEYS|stay enabled|full.row/i);
+      expect(text).toMatch(/POPUP_SYNC_SETTINGS_KEYS|stay enabled|full.row/i);
     }
   });
 
@@ -439,7 +436,6 @@ describe("documentation and comment copy (no legacy Editor/Survey tabs or Flow I
     expect(appsPanel).toContain("onHiddenModeChange");
     expect(appsPanel).toContain("setStatus:");
     expect(appsPanel).not.toContain("chrome.storage.sync");
-    expect(appsPanel).toContain("powerAppsPanelBusyMode");
   });
 
   it("Power Apps user-facing source avoids vague inject-only error copy", () => {

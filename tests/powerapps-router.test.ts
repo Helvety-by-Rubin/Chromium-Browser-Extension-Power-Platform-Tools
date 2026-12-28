@@ -42,7 +42,7 @@ describe("powerapps background router", () => {
   it("content-powerapps schedules apply on navigation", () => {
     const content = readFileSync(join(repoRoot, "src/content-powerapps.ts"), "utf8");
     expect(content).toContain("POWERAPPS_MESSAGE.SCHEDULE_APPLY");
-    expect(content).toContain("pushState");
+    expect(content).toContain("popstate");
     expect(content).toContain("isPowerAppsSyncChange");
   });
 

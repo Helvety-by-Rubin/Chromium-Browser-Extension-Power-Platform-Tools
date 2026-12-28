@@ -1,14 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { RadioGroup } from "../radio-group";
 import { type PowerAppsHiddenFieldsMode, type PowerAppsReadOnlyMode } from "../../constants";
-import { isPowerAppsEnforcementActive } from "../../powerapps/apply-preferences";
+import {
+  isPowerAppsEnforcementActive,
+  readPowerAppsPreferencesFromStorage,
+} from "../../powerapps/apply-preferences";
 import { SETTINGS_RADIO_GROUP_CLASS, SETTINGS_SECTION_CLASS } from "../popup-layout";
 import type { SettingsStatusVariant } from "../infer-settings-status-variant";
 import { formatPowerAppsPreferencesApplyStatus } from "../format-powerapps-preferences";
 import { persistPowerAppsPreference } from "../persist-powerapps-preference";
 import { requestPowerAppsApplyPreferencesOnActiveTab } from "../powerapps-client";
 import { createAsyncQueue } from "../sync-write-queue";
-import { powerAppsPanelBusyMode, SettingsBusyHint } from "./SettingsBusyHint";
 import { SettingsChoiceRow } from "./SettingsChoiceRow";
 import { SettingsSectionHeader } from "./SettingsSectionHeader";
 import { SettingsTabPanel } from "./SettingsTabPanel";
@@ -26,7 +28,6 @@ type PowerAppsPanelProps = {
   setIsApplying: (busy: boolean) => void;
   beginSyncWrite: () => void;
   endSyncWrite: () => void;
-  hideBusyHint?: boolean;
 };
 
 export function PowerAppsPanel({
@@ -42,7 +43,6 @@ export function PowerAppsPanel({
   setIsApplying,
   beginSyncWrite,
   endSyncWrite,
-  hideBusyHint = false,
 }: PowerAppsPanelProps) {
   const mountedRef = useRef(true);
   const writeQueue = useMemo(() => createAsyncQueue(), []);
@@ -59,40 +59,46 @@ export function PowerAppsPanel({
       const prefs = { hidden: nextHidden, readOnly: nextReadOnly };
       const applyAfterSave = isPowerAppsEnforcementActive(prefs);
 
-      void writeQueue.enqueue(() =>
-        persistPowerAppsPreference({
-          hidden: nextHidden,
-          readOnly: nextReadOnly,
-          mountedRef,
-          beginSyncWrite,
-          endSyncWrite,
-          clearPendingStatusDismiss,
-          setStatus,
-          scheduleStatusClear,
-          onAfterSave: applyAfterSave
-            ? async () => {
-                setIsApplying(true);
-                try {
-                  const response = await requestPowerAppsApplyPreferencesOnActiveTab();
-                  if (!mountedRef.current) {
-                    return;
-                  }
-                  const formatted = formatPowerAppsPreferencesApplyStatus(response);
-                  setStatus(formatted.message, formatted.variant);
-                } finally {
-                  if (mountedRef.current) {
-                    setIsApplying(false);
-                  }
+      void persistPowerAppsPreference({
+        hidden: nextHidden,
+        readOnly: nextReadOnly,
+        mountedRef,
+        beginSyncWrite,
+        endSyncWrite,
+        clearPendingStatusDismiss,
+        setStatus,
+        resyncFromStorage: async () => {
+          const stored = await readPowerAppsPreferencesFromStorage();
+          onHiddenModeChange(stored.hidden);
+          onReadOnlyModeChange(stored.readOnly);
+        },
+        scheduleStatusClear,
+        onAfterSave: applyAfterSave
+          ? async () => {
+              setIsApplying(true);
+              try {
+                const response = await requestPowerAppsApplyPreferencesOnActiveTab();
+                if (!mountedRef.current) {
+                  return;
+                }
+                const formatted = formatPowerAppsPreferencesApplyStatus(response);
+                setStatus(formatted.message, formatted.variant);
+              } finally {
+                if (mountedRef.current) {
+                  setIsApplying(false);
                 }
               }
-            : undefined,
-        }),
-      );
+            }
+          : undefined,
+        enqueue: writeQueue.enqueue,
+      });
     },
     [
       beginSyncWrite,
       clearPendingStatusDismiss,
       endSyncWrite,
+      onHiddenModeChange,
+      onReadOnlyModeChange,
       scheduleStatusClear,
       setIsApplying,
       setStatus,
@@ -100,7 +106,6 @@ export function PowerAppsPanel({
     ],
   );
 
-  const busyMode = powerAppsPanelBusyMode(isSyncBusy, isApplying);
   const panelBusy = isSyncBusy || isApplying;
 
   return (
@@ -108,8 +113,6 @@ export function PowerAppsPanel({
       <section className={SETTINGS_SECTION_CLASS}>
         <SettingsSectionHeader
           title="Hidden form elements"
-          trailing={<SettingsBusyHint mode={busyMode} />}
-          hideBusyHint={hideBusyHint}
           description={
             <>
               On an open <span className="font-medium text-foreground">record form</span> in a
@@ -160,8 +163,6 @@ export function PowerAppsPanel({
         <SettingsSectionHeader
           title="Disabled controls"
           descriptionTone="info"
-          trailing={<SettingsBusyHint mode={busyMode} />}
-          hideBusyHint={hideBusyHint}
           description={
             <>
               Client-side only; does not bypass server security on save. Canvas apps are not

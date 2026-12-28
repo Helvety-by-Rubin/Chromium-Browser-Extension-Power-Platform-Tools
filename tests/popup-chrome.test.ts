@@ -15,10 +15,10 @@ function readSource(relativePath: string): string {
 }
 
 describe("popup shell, settings, header, and About section", () => {
-  it("PopupHeader bundles the ppconfigurator toolbar artwork from assets/", () => {
+  it("PopupHeader bundles the ppconfigurator toolbar artwork from public/icons/", () => {
     const header = readSource("src/popup/components/PopupHeader.tsx");
     expect(header).toContain("ppconfigurator_48.png");
-    expect(existsSync(join(repoRoot, "assets", "ppconfigurator_48.png"))).toBe(true);
+    expectIconExists(publicIconsDir, "ppconfigurator_48.png");
   });
 
   it("PopupHeader shows the extension product name and icon, not the developer mark", () => {
@@ -102,7 +102,6 @@ describe("popup shell, settings, header, and About section", () => {
     expect(sectionHeader).toContain("SETTINGS_SECTION_INTRO_CLASS");
     expect(sectionHeader).toContain("SETTINGS_SECTION_TITLE_CLASS");
     expect(sectionHeader).toContain("SettingsInfoAlert");
-    expect(sectionHeader).toContain("hideBusyHint");
     expect(tabPanel).toContain("TAB_PANEL_BODY_CLASS");
     expect(tabPanel).toContain("TAB_PANEL_CLASS");
     expect(choiceRow).toContain("RadioGroupItem");
@@ -128,8 +127,6 @@ describe("popup shell, settings, header, and About section", () => {
     expect(appsPanel).toContain('value="unlock"');
     expect(appsPanel).toContain("persistPowerAppsPreference");
     expect(appsPanel).toContain("formatPowerAppsPreferencesApplyStatus");
-    expect(appsPanel).toContain("SettingsBusyHint");
-    expect(appsPanel).toContain("hideBusyHint");
     expect(appsPanel).not.toContain("disabled={");
     expect(appsPanel).not.toContain("statusClearTimerRef");
     expect(appsPanel).toContain("SettingsTabPanel");
@@ -145,8 +142,6 @@ describe("popup shell, settings, header, and About section", () => {
     expect(app).toContain("powerAppsStatusVariant");
     expect(app).toContain("variant={powerAppsStatusVariant}");
     expect(app).not.toContain('defaultValue="power-automate"');
-    expect(paPanel).toContain("SettingsBusyHint");
-    expect(paPanel).toContain("hideBusyHint");
     expect(paPanel).not.toContain("disabled={");
   });
 
@@ -267,7 +262,7 @@ describe("popup shell, settings, header, and About section", () => {
   });
 });
 
-describe("settings UX (choice rows, preload, busy hints)", () => {
+describe("settings UX (choice rows, preload)", () => {
   it("SettingsChoiceRow uses a full-row Label (no nested htmlFor title-only label)", () => {
     const choiceRow = readSource("src/popup/components/SettingsChoiceRow.tsx");
     expect(choiceRow).toMatch(/<Label className=\{settingsChoiceRowClass/);
@@ -291,20 +286,11 @@ describe("settings UX (choice rows, preload, busy hints)", () => {
     expect(appsPanel).toContain("hiddenMode:");
     expect(appsPanel).toContain("onHiddenModeChange");
     expect(appsPanel).toContain("onReadOnlyModeChange");
-    expect(appsPanel).toContain("powerAppsPanelBusyMode");
     expect(appsPanel).toContain("setIsApplying");
     expect(appsPanel).not.toContain("prefsLoaded");
     expect(appsPanel).not.toContain("POWERAPPS_SYNC_KEYS");
     expect(appsPanel).not.toMatch(/chrome\.storage\.sync/);
     expect(appsPanel).not.toContain("disabled={");
-  });
-
-  it("product settings panels wire SettingsBusyHint into every section header", () => {
-    const paPanel = readSource("src/popup/components/PowerAutomatePanel.tsx");
-    const appsPanel = readSource("src/popup/components/PowerAppsPanel.tsx");
-    expect(paPanel.match(/<SettingsBusyHint mode=\{busyMode\} \/>/g)?.length).toBe(2);
-    expect(appsPanel.match(/<SettingsBusyHint mode=\{busyMode\} \/>/g)?.length).toBe(2);
-    expect(paPanel).toContain("policyPanelBusyMode");
   });
 });
 

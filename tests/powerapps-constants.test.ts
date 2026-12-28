@@ -13,7 +13,6 @@ import {
   hostMatchesDataverseOrgSuffix,
   hostMatchesDynamicsOrgPattern,
   isPowerAppsHostUrl,
-  isValidChromeHostMatchPattern,
   POWERAPPS_DYNAMICS_ORG_HOST_PERMISSIONS,
   POWERAPPS_HOST_PERMISSIONS,
 } from "../src/powerapps/constants";
@@ -49,20 +48,6 @@ describe("hostMatchesDataverseOrgSuffix", () => {
     expect(
       hostMatchesDataverseOrgSuffix("contoso.api.crm17.dynamics.com", "crm17.dynamics.com"),
     ).toBe(false);
-  });
-});
-
-describe("isValidChromeHostMatchPattern", () => {
-  it("accepts hosts without wildcards and a lone host wildcard", () => {
-    expect(isValidChromeHostMatchPattern("https://apps.powerapps.com/*")).toBe(true);
-    expect(isValidChromeHostMatchPattern("https://*/*")).toBe(true);
-  });
-
-  it("rejects invalid pattern shapes", () => {
-    expect(isValidChromeHostMatchPattern("")).toBe(false);
-    expect(isValidChromeHostMatchPattern("ftp://*.crm.dynamics.com/*")).toBe(true);
-    expect(isValidChromeHostMatchPattern("https://*.*.dynamics.com/*")).toBe(false);
-    expect(isValidChromeHostMatchPattern("https://sub.*.dynamics.com/*")).toBe(false);
   });
 });
 

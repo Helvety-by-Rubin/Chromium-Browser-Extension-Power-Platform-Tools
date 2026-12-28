@@ -210,7 +210,6 @@ export default function App() {
       void editorWriteQueue.enqueue(() =>
         persistPolicyPreferenceAndOptionalReload({
           storagePatch: { [STORAGE_KEY_ENFORCED_V3]: next },
-          logLabel: "enforcedV3",
           getReloadPreference: () => next,
           mountedRef,
           beginSyncWrite,
@@ -240,7 +239,6 @@ export default function App() {
       void surveyWriteQueue.enqueue(() =>
         persistPolicyPreferenceAndOptionalReload({
           storagePatch: { [STORAGE_KEY_V3SURVEY_ENABLED]: next },
-          logLabel: "v3survey",
           getReloadPreference: () => enforcementRef.current,
           mountedRef,
           beginSyncWrite,
@@ -329,7 +327,7 @@ export default function App() {
           </TabsTrigger>
         </TabsList>
 
-        <div className={POPUP_NOTIFICATION_SLOT_CLASS}>
+        <div className={POPUP_NOTIFICATION_SLOT_CLASS} role="status">
           {showPowerAutomateNotification ? (
             <PopupNotificationRegion
               message={powerAutomateStatus}
@@ -356,7 +354,6 @@ export default function App() {
               isTargetTabReloadBusy={isTargetTabReloadBusy}
               onSave={onSave}
               onSaveSurvey={onSaveSurvey}
-              hideBusyHint={powerAutomatePanelBusy}
             />
           </TabsContent>
 
@@ -374,7 +371,6 @@ export default function App() {
               setIsApplying={setIsPowerAppsApplying}
               beginSyncWrite={beginPowerAppsSyncWrite}
               endSyncWrite={endPowerAppsSyncWrite}
-              hideBusyHint={powerAppsPanelBusy}
             />
           </TabsContent>
 
@@ -382,7 +378,6 @@ export default function App() {
             <AboutPanel
               extensionVersion={extensionVersion}
               themePreference={themePreference}
-              themeLoaded={themeLoaded}
               onSaveTheme={onSaveTheme}
             />
           </TabsContent>

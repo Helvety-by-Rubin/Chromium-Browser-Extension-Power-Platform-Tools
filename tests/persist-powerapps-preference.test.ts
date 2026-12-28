@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { persistPowerAppsPreference } from "../src/popup/persist-powerapps-preference";
 import { POWER_APPS_PERSIST_STATUS } from "../src/popup/persist-status-messages";
+import { createAsyncQueue } from "../src/popup/sync-write-queue";
 
 describe("persistPowerAppsPreference", () => {
   afterEach(() => {
@@ -27,6 +28,8 @@ describe("persistPowerAppsPreference", () => {
       clearPendingStatusDismiss: vi.fn(),
       setStatus,
       scheduleStatusClear: vi.fn(),
+      resyncFromStorage: vi.fn(),
+      enqueue: createAsyncQueue().enqueue,
     });
 
     expect(set).toHaveBeenCalledWith({
@@ -56,6 +59,8 @@ describe("persistPowerAppsPreference", () => {
       clearPendingStatusDismiss: vi.fn(),
       setStatus,
       scheduleStatusClear: vi.fn(),
+      resyncFromStorage: vi.fn(),
+      enqueue: createAsyncQueue().enqueue,
     });
     mountedRef.current = false;
     await promise;
@@ -69,6 +74,7 @@ describe("persistPowerAppsPreference", () => {
     } as unknown as typeof chrome);
 
     const setStatus = vi.fn();
+    const resyncFromStorage = vi.fn().mockResolvedValue(undefined);
     const mountedRef = { current: true };
 
     await persistPowerAppsPreference({
@@ -80,8 +86,11 @@ describe("persistPowerAppsPreference", () => {
       clearPendingStatusDismiss: vi.fn(),
       setStatus,
       scheduleStatusClear: vi.fn(),
+      resyncFromStorage,
+      enqueue: createAsyncQueue().enqueue,
     });
 
+    expect(resyncFromStorage).toHaveBeenCalledTimes(1);
     expect(setStatus).toHaveBeenCalledWith(POWER_APPS_PERSIST_STATUS.saveFailed);
   });
 
@@ -101,6 +110,8 @@ describe("persistPowerAppsPreference", () => {
       clearPendingStatusDismiss: vi.fn(),
       setStatus,
       scheduleStatusClear: vi.fn(),
+      resyncFromStorage: vi.fn(),
+      enqueue: createAsyncQueue().enqueue,
     });
 
     expect(setStatus.mock.calls.map(([message]) => message)).toEqual([
@@ -127,6 +138,8 @@ describe("persistPowerAppsPreference", () => {
       clearPendingStatusDismiss: vi.fn(),
       setStatus: vi.fn(),
       scheduleStatusClear: vi.fn(),
+      resyncFromStorage: vi.fn(),
+      enqueue: createAsyncQueue().enqueue,
       onAfterSave,
     });
 
@@ -157,6 +170,8 @@ describe("persistPowerAppsPreference", () => {
       clearPendingStatusDismiss: vi.fn(),
       setStatus,
       scheduleStatusClear: vi.fn(),
+      resyncFromStorage: vi.fn(),
+      enqueue: createAsyncQueue().enqueue,
       onAfterSave,
     });
     mountedRef.current = false;
@@ -180,6 +195,8 @@ describe("persistPowerAppsPreference", () => {
       clearPendingStatusDismiss: vi.fn(),
       setStatus,
       scheduleStatusClear: vi.fn(),
+      resyncFromStorage: vi.fn(),
+      enqueue: createAsyncQueue().enqueue,
       onAfterSave: vi.fn().mockRejectedValue(new Error("apply failed")),
     });
 
@@ -202,6 +219,8 @@ describe("persistPowerAppsPreference", () => {
       clearPendingStatusDismiss: vi.fn(),
       setStatus,
       scheduleStatusClear: vi.fn(),
+      resyncFromStorage: vi.fn(),
+      enqueue: createAsyncQueue().enqueue,
       onAfterSave: async () => {
         mountedRef.current = false;
         throw new Error("apply failed");
@@ -226,9 +245,46 @@ describe("persistPowerAppsPreference", () => {
       clearPendingStatusDismiss: vi.fn(),
       setStatus: vi.fn(),
       scheduleStatusClear,
+      resyncFromStorage: vi.fn(),
+      enqueue: createAsyncQueue().enqueue,
       onAfterSave: vi.fn().mockResolvedValue(undefined),
     });
 
     expect(scheduleStatusClear).toHaveBeenCalledWith(4000);
+  });
+
+  it("saves a second choice while the first apply is still running", async () => {
+    const set = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal("chrome", {
+      storage: { sync: { set } },
+    } as unknown as typeof chrome);
+
+    const { enqueue } = createAsyncQueue();
+    const applyFirst = vi.fn(() => new Promise<void>(() => {}));
+    const applySecond = vi.fn().mockResolvedValue(undefined);
+    const save = (readOnly: "lock" | "unlock", onAfterSave: () => Promise<void>) =>
+      persistPowerAppsPreference({
+        hidden: "show",
+        readOnly,
+        mountedRef: { current: true },
+        beginSyncWrite: vi.fn(),
+        endSyncWrite: vi.fn(),
+        clearPendingStatusDismiss: vi.fn(),
+        setStatus: vi.fn(),
+        scheduleStatusClear: vi.fn(),
+        resyncFromStorage: vi.fn(),
+        enqueue,
+        onAfterSave,
+      });
+
+    void save("lock", applyFirst);
+    await vi.waitFor(() => expect(applyFirst).toHaveBeenCalled());
+    void save("unlock", applySecond);
+
+    expect(set).toHaveBeenLastCalledWith({
+      powerAppsHiddenFields: "show",
+      powerAppsReadOnly: "unlock",
+    });
+    expect(applySecond).not.toHaveBeenCalled();
   });
 });

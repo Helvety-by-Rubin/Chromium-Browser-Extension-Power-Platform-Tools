@@ -38,7 +38,6 @@ describe("README popup and icon documentation", () => {
     expect(section).not.toMatch(/not persisted across popup|Choices are not persisted/i);
     expect(section).toMatch(/800\s*[×x]\s*600|800×600/i);
     expect(section).toContain("SettingsChoiceRow");
-    expect(section).toContain("SettingsBusyHint");
     expect(section).toMatch(/PopupNotificationRegion|floating notification/i);
     expect(section).toMatch(/could not be applied to the active tab|short in-popup retries/i);
     expect(section).toContain("SettingsInfoAlert");
@@ -105,13 +104,10 @@ describe("README popup and icon documentation", () => {
     expect(readme).toContain("persist-status-messages.test.ts");
     expect(readme).toContain("popup-settings-copy.test.ts");
     expect(chrome).toContain("settings UX");
-    expect(chrome).toContain("SettingsBusyHint");
     expect(chrome).not.toContain("popupChoiceRowClass(themePreference");
   });
 
-  it("repository layout documents SettingsBusyHint and popup preload keys", () => {
-    const layout = readmeSection(readme, "## Repository layout");
-    expect(layout).toContain("SettingsBusyHint");
+  it("repository layout documents popup preload keys", () => {
     expect(readme).toContain("POPUP_SYNC_SETTINGS_KEYS");
   });
 });

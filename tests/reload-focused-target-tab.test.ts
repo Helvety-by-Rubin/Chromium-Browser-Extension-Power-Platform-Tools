@@ -1,9 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("../src/popup/policy-popup-log", () => ({
-  policyPopupLog: vi.fn(),
-}));
-
 import { reloadFocusedTargetTabIfApplicable } from "../src/popup/reload-focused-target-tab";
 
 const FLOW_TAB_URL = "https://emea.powerautomate.com/environments/foo/flows/bar/details?v3=false";

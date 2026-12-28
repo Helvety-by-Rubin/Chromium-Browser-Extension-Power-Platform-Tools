@@ -56,51 +56,10 @@ function injectionFailure(
   };
 }
 
-function resolveInjectError(
-  action: PowerAppsFormAction,
-  lastError: string | undefined,
-  framesChecked: number,
-): PowerAppsFormActionResult {
-  const detail =
-    framesChecked === 0
-      ? "No frames were injected."
-      : lastError
-        ? `Script did not return in ${framesChecked} frame(s): ${lastError}`
-        : `Script did not return in ${framesChecked} frame(s) (check record form is open).`;
-
-  if (
-    lastError?.includes("Extension manifest must request permission") ||
-    lastError?.includes("Cannot access contents of url")
-  ) {
-    return injectionFailure(action, "host_not_permitted", detail, framesChecked);
-  }
-
-  return injectionFailure(action, "inject_no_result", detail, framesChecked);
-}
-
-function resolveCatchError(
-  action: PowerAppsFormAction,
-  message: string,
-  lastError: string | undefined,
-): PowerAppsFormActionResult {
-  const detail = lastError ? `${message} (${lastError})` : message;
-  if (
-    lastError?.includes("Extension manifest must request permission") ||
-    lastError?.includes("Cannot access contents of url")
-  ) {
-    return injectionFailure(action, "host_not_permitted", detail);
-  }
-  return injectionFailure(action, "injection_failed", detail);
-}
-
 export async function applyPowerAppsFormActionOnTab(
   tabId: number,
   action: PowerAppsFormAction,
 ): Promise<PowerAppsFormActionResult> {
-  if (!chrome.scripting?.executeScript) {
-    return injectionFailure(action, "scripting_unavailable", "chrome.scripting is missing");
-  }
-
   try {
     const injections = await chrome.scripting.executeScript({
       target: { tabId, allFrames: true },
@@ -111,16 +70,27 @@ export async function applyPowerAppsFormActionOnTab(
 
     const framesChecked = injections?.length ?? 0;
     const frameResults = (injections ?? [])
-      .map((entry) => entry.result as PowerAppsFormActionResult | undefined)
-      .filter((r): r is PowerAppsFormActionResult => r !== undefined);
+      .map((entry) => entry.result as PowerAppsFormActionResult | null | undefined)
+      .filter((r): r is PowerAppsFormActionResult => r != null);
 
     if (frameResults.length === 0) {
-      return resolveInjectError(action, chrome.runtime.lastError?.message, framesChecked);
+      const detail =
+        framesChecked === 0
+          ? "No frames were injected."
+          : `Script did not return in ${framesChecked} frame(s) (check record form is open).`;
+      return injectionFailure(action, "inject_no_result", detail, framesChecked);
     }
 
     return pickBestFrameResult(action, frameResults, framesChecked);
   } catch (err) {
-    const message = err instanceof Error ? err.message : String(err);
-    return resolveCatchError(action, message, chrome.runtime.lastError?.message);
+    const detail = err instanceof Error ? err.message : String(err);
+    const hostNotPermitted =
+      detail.includes("Extension manifest must request permission") ||
+      detail.includes("Cannot access contents of url");
+    return injectionFailure(
+      action,
+      hostNotPermitted ? "host_not_permitted" : "injection_failed",
+      detail,
+    );
   }
 }

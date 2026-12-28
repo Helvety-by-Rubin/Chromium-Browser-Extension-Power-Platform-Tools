@@ -60,6 +60,7 @@ describe("App notification region wiring below tabs", () => {
     expect(app).toContain("showPowerAutomateNotification");
     expect(app).toContain("showPowerAppsNotification");
     expect(app).toContain("variant={powerAppsStatusVariant}");
+    expect(app).toContain('<div className={POPUP_NOTIFICATION_SLOT_CLASS} role="status">');
     const regionIdx = app.indexOf("<PopupNotificationRegion");
     const hostIdx = app.indexOf("className={TAB_PANEL_HOST_CLASS}");
     expect(regionIdx).toBeGreaterThan(-1);
@@ -92,10 +93,6 @@ describe("PowerAppsPanel delegates status to App", () => {
   it.each(LEGACY_INLINE_PANEL_STATUS_PHRASES)("avoids legacy inline status: %s", (pattern) => {
     expect(panel).not.toMatch(pattern);
   });
-
-  it("passes hideBusyHint into section headers", () => {
-    expect(panel).toContain("hideBusyHint={hideBusyHint}");
-  });
 });
 
 describe("section info callouts", () => {
@@ -107,7 +104,6 @@ describe("section info callouts", () => {
     expect(sectionHeader).toContain("SETTINGS_SECTION_DESCRIPTION_CLASS");
     expect(sectionHeader).toContain('descriptionTone = "supporting"');
     expect(sectionHeader).toContain('descriptionTone === "info"');
-    expect(sectionHeader).toContain("hideBusyHint");
   });
 
   it("SettingsInfoAlert uses shadcn Alert with info variant and icon", () => {
@@ -133,8 +129,6 @@ describe("SettingsStatusAlert and layout tokens", () => {
   it("maps variants to Alert and lucide icons", () => {
     expect(statusAlert).toContain("variantProp ?? inferSettingsStatusVariant");
     expect(statusAlert).toContain("inferSettingsStatusVariant");
-    expect(statusAlert).toContain('role={variant === "error" ? "alert" : "status"}');
-    expect(statusAlert).toContain('aria-live={variant === "error" ? "assertive" : "polite"}');
     expect(statusAlert).toContain("motion-reduce:animate-none");
     expect(statusAlert).toContain("Loader2");
     expect(statusAlert).toContain("CheckCircle2");

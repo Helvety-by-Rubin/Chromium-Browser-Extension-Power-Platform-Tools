@@ -107,15 +107,6 @@ describe("formatPowerAppsActionErrorForNotification", () => {
     );
   });
 
-  it("maps scripting_unavailable with detail", () => {
-    expect(
-      formatPowerAppsActionErrorForNotification(
-        "scripting_unavailable",
-        "chrome.scripting is missing",
-      ),
-    ).toContain("scripting API");
-  });
-
   it("maps no_active_tab, no_response, and message_failed", () => {
     expect(formatPowerAppsActionErrorForNotification("no_active_tab")).toContain(
       "No active browser tab",

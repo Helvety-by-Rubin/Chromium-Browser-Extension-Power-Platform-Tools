@@ -72,6 +72,8 @@ describe("static DNR rule JSON (Chrome declarativeNetRequest)", () => {
         "https://example.com/flows/id",
         "https://make.powerautomate.com/environments/foo/home",
         "https://flow.microsoft.com/notflows/id",
+        "https://make.powerautomate.com/signin?returnUrl=/environments/foo/flows/id",
+        "https://flow.microsoft.com/signin?returnUrl=/environments/foo/runs/id",
       ];
 
       for (const url of positiveUrls) {

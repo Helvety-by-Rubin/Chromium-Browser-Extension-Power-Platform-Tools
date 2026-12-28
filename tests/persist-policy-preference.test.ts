@@ -9,10 +9,6 @@ vi.mock("../src/popup/reload-focused-target-tab", () => ({
   reloadFocusedTargetTabIfApplicable: (...args: unknown[]) => reloadMock(...args),
 }));
 
-vi.mock("../src/popup/policy-popup-log", () => ({
-  policyPopupLog: vi.fn(),
-}));
-
 import { STORAGE_KEY_ENFORCED_V3, STORAGE_KEY_V3SURVEY_ENABLED } from "../src/constants";
 import { persistPolicyPreferenceAndOptionalReload } from "../src/popup/persist-policy-preference";
 
@@ -56,7 +52,6 @@ describe("persistPolicyPreferenceAndOptionalReload", () => {
   it("persists sync patch and skips reload when reload preference is off", async () => {
     await persistPolicyPreferenceAndOptionalReload({
       storagePatch: { [STORAGE_KEY_ENFORCED_V3]: "off" },
-      logLabel: "enforcedV3",
       getReloadPreference: () => "off",
       mountedRef,
       beginSyncWrite,
@@ -81,7 +76,6 @@ describe("persistPolicyPreferenceAndOptionalReload", () => {
 
     await persistPolicyPreferenceAndOptionalReload({
       storagePatch: { [STORAGE_KEY_ENFORCED_V3]: "true" },
-      logLabel: "enforcedV3",
       getReloadPreference: () => "true",
       mountedRef,
       beginSyncWrite,
@@ -106,7 +100,6 @@ describe("persistPolicyPreferenceAndOptionalReload", () => {
 
     await persistPolicyPreferenceAndOptionalReload({
       storagePatch: { [STORAGE_KEY_ENFORCED_V3]: "false" },
-      logLabel: "enforcedV3",
       getReloadPreference: () => "false",
       mountedRef,
       beginSyncWrite,
@@ -128,7 +121,6 @@ describe("persistPolicyPreferenceAndOptionalReload", () => {
 
     await persistPolicyPreferenceAndOptionalReload({
       storagePatch: { foo: "bar" },
-      logLabel: "test",
       getReloadPreference: getReload,
       mountedRef,
       beginSyncWrite,
@@ -150,7 +142,6 @@ describe("persistPolicyPreferenceAndOptionalReload", () => {
 
     await persistPolicyPreferenceAndOptionalReload({
       storagePatch: { [STORAGE_KEY_ENFORCED_V3]: "true" },
-      logLabel: "enforcedV3",
       getReloadPreference: () => "true",
       mountedRef,
       beginSyncWrite,
@@ -172,7 +163,6 @@ describe("persistPolicyPreferenceAndOptionalReload", () => {
   it("persists v3surveyEnabled patch (Power Automate survey sync key)", async () => {
     await persistPolicyPreferenceAndOptionalReload({
       storagePatch: { [STORAGE_KEY_V3SURVEY_ENABLED]: "true" },
-      logLabel: "v3survey",
       getReloadPreference: () => "off",
       mountedRef,
       beginSyncWrite,
@@ -195,7 +185,6 @@ describe("persistPolicyPreferenceAndOptionalReload", () => {
 
     await persistPolicyPreferenceAndOptionalReload({
       storagePatch: { [STORAGE_KEY_ENFORCED_V3]: "true" },
-      logLabel: "enforcedV3",
       getReloadPreference: () => "true",
       mountedRef,
       beginSyncWrite,
@@ -219,7 +208,6 @@ describe("persistPolicyPreferenceAndOptionalReload", () => {
 
     await persistPolicyPreferenceAndOptionalReload({
       storagePatch: { [STORAGE_KEY_ENFORCED_V3]: "true" },
-      logLabel: "enforcedV3",
       getReloadPreference: () => "true",
       mountedRef,
       beginSyncWrite,

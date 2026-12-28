@@ -12,9 +12,9 @@ export type PowerAppsFormActionResult = {
   action: PowerAppsFormAction;
   unhidden?: number;
   unlocked?: number;
-  /** e.g. `no_form_context`, `no_controls_updated`, `inject_no_result`, `host_not_permitted`, `injection_failed`, `scripting_unavailable`. */
+  /** e.g. `no_form_context`, `no_controls_updated`, `inject_no_result`, `host_not_permitted`, `injection_failed`. */
   error?: string;
-  /** Human-readable detail (Chrome lastError, etc.) appended to notification errors when present. */
+  /** Human-readable detail (Chrome injection error, etc.) appended to notification errors when present. */
   detail?: string;
   /** Number of frames `executeScript` ran in (internal diagnostics only; not shown in popup). */
   framesChecked?: number;
@@ -132,15 +132,6 @@ export function hostMatchesDynamicsOrgPattern(hostname: string): boolean {
   );
 }
 
-/** True when hostname is covered by a declared Power Apps manifest host pattern. */
-export function hostMatchesPowerAppsManifestPattern(hostname: string): boolean {
-  const lower = hostname.toLowerCase();
-  if (lower === "apps.powerapps.com") {
-    return true;
-  }
-  return hostMatchesDynamicsOrgPattern(lower);
-}
-
 export function isPowerAppsHostUrl(urlValue: string | undefined): boolean {
   if (!urlValue) {
     return false;
@@ -151,31 +142,8 @@ export function isPowerAppsHostUrl(urlValue: string | undefined): boolean {
       return false;
     }
     const host = url.hostname.toLowerCase();
-    if (host === "apps.powerapps.com") {
-      return true;
-    }
-    if (hostMatchesDynamicsOrgPattern(host)) {
-      return true;
-    }
-    return false;
+    return host === "apps.powerapps.com" || hostMatchesDynamicsOrgPattern(host);
   } catch {
     return false;
   }
-}
-
-/** Chrome allows at most one `*` in the host, and only as the first character. */
-export function isValidChromeHostMatchPattern(pattern: string): boolean {
-  const match = pattern.match(/^[a-z*]+:\/\/([^/]+)/i);
-  if (!match) {
-    return false;
-  }
-  const host = match[1]!;
-  const starCount = (host.match(/\*/g) ?? []).length;
-  if (starCount === 0) {
-    return true;
-  }
-  if (starCount !== 1) {
-    return false;
-  }
-  return host.startsWith("*.") || host === "*";
 }

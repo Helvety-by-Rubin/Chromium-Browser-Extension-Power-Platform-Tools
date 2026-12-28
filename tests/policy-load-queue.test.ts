@@ -72,19 +72,6 @@ describe("createPolicyLoadQueue", () => {
     expect(waiterDone).toBe(true);
   });
 
-  it("chainAfterTail runs after prior reconciles and can be awaited via caught-up", async () => {
-    const reconcile = vi.fn().mockResolvedValue(undefined);
-    const q = createPolicyLoadQueue(reconcile);
-    await q.awaitReconcileCaughtUp();
-
-    const chained = vi.fn().mockResolvedValue(undefined);
-    q.chainAfterTail(chained);
-    await q.awaitReconcileCaughtUp();
-
-    expect(reconcile.mock.calls.length).toBeGreaterThanOrEqual(1);
-    expect(chained).toHaveBeenCalledTimes(1);
-  });
-
   it("continues the chain when reconcile rejects", async () => {
     const reconcile = vi.fn().mockRejectedValueOnce(new Error("boom")).mockResolvedValue(undefined);
     const q = createPolicyLoadQueue(reconcile);
