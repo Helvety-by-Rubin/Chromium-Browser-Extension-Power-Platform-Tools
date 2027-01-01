@@ -25,7 +25,11 @@ let fallbackObserver: MutationObserver | null = null;
 let observerScheduleRafId: number | null = null;
 
 function scheduleApplyFromPage(): void {
-  const hrefKey = getPowerAppsScheduleHrefKey(window.location.href);
+  const href = window.location.href;
+  if (href === lastScheduledHrefKey) {
+    return;
+  }
+  const hrefKey = getPowerAppsScheduleHrefKey(href);
   if (hrefKey === lastScheduledHrefKey) {
     return;
   }
@@ -34,7 +38,7 @@ function scheduleApplyFromPage(): void {
 }
 
 function scheduleApplyFromMutationObserver(): void {
-  if (observerScheduleRafId !== null) {
+  if (observerScheduleRafId !== null || window.location.href === lastScheduledHrefKey) {
     return;
   }
   observerScheduleRafId = window.requestAnimationFrame(() => {

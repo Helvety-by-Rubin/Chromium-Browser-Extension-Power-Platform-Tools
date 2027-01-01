@@ -32,7 +32,7 @@ let observerCanonicalRafId: number | null = null;
 let lastEnforcedHref = "";
 
 function scheduleCanonicalFromMutationObserver(): void {
-  if (observerCanonicalRafId !== null) {
+  if (observerCanonicalRafId !== null || window.location.href === lastEnforcedHref) {
     return;
   }
   observerCanonicalRafId = window.requestAnimationFrame(() => {
