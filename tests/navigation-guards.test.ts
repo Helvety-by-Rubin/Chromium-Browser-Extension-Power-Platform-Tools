@@ -1,5 +1,9 @@
-import { describe, expect, it } from "vitest";
-import { createRedirectLimiter, isMainFrameTabNavigation } from "../src/navigation-guards";
+import { describe, expect, it, vi } from "vitest";
+import {
+  POWER_AUTOMATE_URL_FILTERS,
+  createRedirectLimiter,
+  isMainFrameTabNavigation,
+} from "../src/navigation-guards";
 
 describe("isMainFrameTabNavigation", () => {
   it("accepts main frame with numeric tab id", () => {
@@ -48,4 +52,27 @@ describe("createRedirectLimiter", () => {
     limiter.clear(3);
     expect(limiter.allow(3, "a", 5)).toBe(true);
   });
+});
+
+it("limits navigation events to HTTPS on Power Automate hosts", () => {
+  expect(POWER_AUTOMATE_URL_FILTERS).toEqual([
+    { hostEquals: "powerautomate.com", schemes: ["https"] },
+    { hostSuffix: ".powerautomate.com", schemes: ["https"] },
+    { hostEquals: "flow.microsoft.com", schemes: ["https"] },
+  ]);
+});
+
+it("forgets idle redirect targets and cancels cleanup when a tab closes", () => {
+  vi.useFakeTimers();
+  try {
+    const limiter = createRedirectLimiter();
+    for (let i = 0; i < 3; i++) limiter.allow(1, "a", i);
+    expect(vi.getTimerCount()).toBe(1);
+    vi.advanceTimersByTime(60_000);
+    expect(limiter.allow(1, "a", 4)).toBe(true);
+    limiter.clear(1);
+    expect(vi.getTimerCount()).toBe(0);
+  } finally {
+    vi.useRealTimers();
+  }
 });

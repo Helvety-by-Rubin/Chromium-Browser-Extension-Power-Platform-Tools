@@ -27,7 +27,11 @@ import {
   type EnforcementPreference,
 } from "./constants";
 import { buildUpdateRulesetOptions } from "./dnr-rulesets";
-import { createRedirectLimiter, isMainFrameTabNavigation } from "./navigation-guards";
+import {
+  POWER_AUTOMATE_URL_FILTERS,
+  createRedirectLimiter,
+  isMainFrameTabNavigation,
+} from "./navigation-guards";
 import { createPolicyLoadQueue } from "./policy-load-queue";
 import { isConfiguratorSyncChange, isPowerAppsSyncChange } from "./storage-sync";
 import { PowerAutomateUrlPolicy } from "./url-policy";
@@ -50,11 +54,6 @@ function enforceCanonicalOnTab(tabId: number, urlValue: string): void {
   });
 }
 
-const POWER_AUTOMATE_URL_FILTERS: chrome.events.UrlFilter[] = [
-  { hostSuffix: "powerautomate.com", schemes: ["https"] },
-  { hostEquals: "flow.microsoft.com", schemes: ["https"] },
-];
-
 async function applyRulesetsForPreference(mode: EnforcementPreference): Promise<void> {
   const options = buildUpdateRulesetOptions(mode);
   try {
@@ -62,7 +61,6 @@ async function applyRulesetsForPreference(mode: EnforcementPreference): Promise<
   } catch (error) {
     console.error(
       "[power-platform-configurator] declarativeNetRequest.updateEnabledRulesets failed",
-      { mode, options, error },
     );
     throw error;
   }
@@ -76,8 +74,8 @@ async function reconcileFromStorage(): Promise<void> {
     PowerAutomateUrlPolicy.configure({ preference, v3surveyEnabled: surveyOn });
     applyToolbarBadgeForEnforcement(preference);
     await applyRulesetsForPreference(preference);
-  } catch (error) {
-    console.error("[power-platform-configurator] reconcileFromStorage failed", error);
+  } catch {
+    console.error("[power-platform-configurator] reconcileFromStorage failed");
   }
 }
 
@@ -98,8 +96,8 @@ async function handleMainFrameNavigation(
 
 chrome.webNavigation.onCommitted.addListener(
   (details) => {
-    void handleMainFrameNavigation(details).catch((error) => {
-      console.error("[power-platform-configurator] onCommitted handler failed", error);
+    void handleMainFrameNavigation(details).catch(() => {
+      console.error("[power-platform-configurator] onCommitted handler failed");
     });
   },
   { url: POWER_AUTOMATE_URL_FILTERS },
@@ -107,8 +105,8 @@ chrome.webNavigation.onCommitted.addListener(
 
 chrome.webNavigation.onHistoryStateUpdated.addListener(
   (details) => {
-    void handleMainFrameNavigation(details).catch((error) => {
-      console.error("[power-platform-configurator] onHistoryStateUpdated handler failed", error);
+    void handleMainFrameNavigation(details).catch(() => {
+      console.error("[power-platform-configurator] onHistoryStateUpdated handler failed");
     });
   },
   { url: POWER_AUTOMATE_URL_FILTERS },
